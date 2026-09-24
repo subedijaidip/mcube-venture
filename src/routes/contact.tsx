@@ -75,7 +75,7 @@ function ContactPage() {
             </div>
           ) : (
             <div className="form-card">
-              <form onSubmit={(e) => e.preventDefault() || setSubmitted(true)}>
+              <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}>
                 <div className="field-row">
                   <label>
                     Full name

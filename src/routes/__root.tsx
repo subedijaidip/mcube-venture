@@ -109,7 +109,7 @@ function SiteHeader() {
             <Link
               key={item.to}
               to={item.to}
-              activeOptions={item.to === "/" ? { exact: true } : undefined}
+              activeOptions={item.to === "/" ? { exact: true } : {}}
               activeProps={{ className: "active" }}
               onClick={close}
             >
