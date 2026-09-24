@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -72,19 +72,119 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
+const navItems = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/services", label: "Services" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+function Brand({ light = false }: { light?: boolean }) {
+  return (
+    <Link to="/" className={"brand" + (light ? " light-brand" : "")}>
+      <span className="brand-mark">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+      <b>
+        MCUBE
+        <br />
+        VENTURE
+      </b>
+    </Link>
+  );
+}
+
+function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  return (
+    <header className="nav">
+      <div className="wrap nav-inner">
+        <Brand />
+        <nav className={"nav-links" + (open ? " open" : "")}>
+          {navItems.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              activeOptions={item.to === "/" ? { exact: true } : {}}
+              activeProps={{ className: "active" }}
+              onClick={close}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link to="/contact" className="nav-cta" onClick={close}>
+            Start a conversation ↗
+          </Link>
+        </nav>
+        <button className="menu" aria-label="Toggle navigation" onClick={() => setOpen((o) => !o)}>
+          ☰
+        </button>
+      </div>
+    </header>
+  );
+}
+
+function SiteFooter() {
+  return (
+    <footer>
+      <div className="wrap footer-grid">
+        <div>
+          <Brand light />
+          <p>From an ambitious idea to a venture built for growth.</p>
+        </div>
+        <div>
+          <small>EXPLORE</small>
+          <Link to="/">Home</Link>
+          <Link to="/about">About</Link>
+          <Link to="/services">Services</Link>
+        </div>
+        <div>
+          <small>CONNECT</small>
+          <Link to="/contact">Start a conversation</Link>
+          <a href="mailto:hello@mcubeventure.com">hello@mcubeventure.com</a>
+          <span>Kathmandu, Nepal</span>
+        </div>
+        <div className="footer-note">
+          <small>BUILDING FROM NEPAL</small>
+          <strong>
+            For markets
+            <br />
+            that matter.
+          </strong>
+        </div>
+      </div>
+      <div className="wrap copyright">
+        <span>© 2026 Mcube Venture</span>
+        <span>General information only. Not financial or investment advice.</span>
+      </div>
+    </footer>
+  );
+}
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Mcube Venture | Venture Studio in Nepal" },
+      {
+        name: "description",
+        content:
+          "We help founders validate ideas, build products, launch ventures and prepare for investment from Nepal.",
+      },
+      { name: "author", content: "Mcube Venture" },
+      { property: "og:title", content: "Mcube Venture | Venture Studio in Nepal" },
+      {
+        property: "og:description",
+        content:
+          "We help founders validate ideas, build products, launch ventures and prepare for investment from Nepal.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -119,8 +219,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="site">
+        <SiteHeader />
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+        <SiteFooter />
+      </div>
     </QueryClientProvider>
   );
 }
