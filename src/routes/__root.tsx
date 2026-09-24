@@ -136,7 +136,12 @@ function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link to="/contact" className="nav-cta" onClick={close}>
+          <Link
+            to="/contact"
+            className="nav-cta"
+            activeProps={{ className: "nav-cta" }}
+            onClick={close}
+          >
             Start a conversation ↗
           </Link>
         </nav>

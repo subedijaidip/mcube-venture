@@ -261,11 +261,11 @@ p:last-child {
 }
 
 .nav-links > a:not(.nav-cta):hover,
-.nav-links > a.active {
+.nav-links > a:not(.nav-cta).active {
   opacity: 1;
 }
 
-.nav-links > a.active::after {
+.nav-links > a:not(.nav-cta).active::after {
   content: "";
   position: absolute;
   width: 5px;
@@ -1660,11 +1660,11 @@ footer {
     border-radius: 0;
   }
 
-  .nav-links > a.active::after {
+  .nav-links > a:not(.nav-cta).active::after {
     display: none;
   }
 
-  .nav-links > a.active {
+  .nav-links > a:not(.nav-cta).active {
     color: var(--lime);
   }
 
