@@ -1,24 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import heroAsset from "@/assets/mcube-hero.png.asset.json";
+import heroImage from "@/assets/mcube-hero.png";
 import { services, processSteps, audiences } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mcube Venture | Venture Studio in Nepal" },
-      {
-        name: "description",
-        content:
+      ...pageMeta({
+        title: "Mcube Venture | Venture Studio in Nepal",
+        description:
           "We work beside founders to validate the opportunity, build the product, take it to market and prepare the venture for investment from Nepal.",
-      },
-      { property: "og:title", content: "Mcube Venture | Venture Studio in Nepal" },
-      {
-        property: "og:description",
-        content:
-          "We work beside founders to validate the opportunity, build the product, take it to market and prepare the venture for investment from Nepal.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      }),
     ],
   }),
   component: Index,
@@ -30,7 +22,7 @@ function Index() {
       <section className="hero">
         <div
           className="hero-art"
-          style={{ ["--hero-img" as string]: `url('${heroAsset.url}')` }}
+          style={{ ["--hero-img" as string]: `url('${heroImage}')` }}
         ></div>
         <div className="hero-grid"></div>
         <div className="wrap hero-inner">
@@ -80,11 +72,10 @@ function Index() {
             </div>
           </div>
         </div>
-        <div className="ticker">
+        <div className="ticker" aria-hidden="true">
           <div>
-            VENTURE BUILDING ✦ PRODUCT STRATEGY ✦ GO-TO-MARKET ✦ FUNDRAISING ✦ MARKET ENTRY ✦
-            ADVISORY ✦ VENTURE BUILDING ✦ PRODUCT STRATEGY ✦ GO-TO-MARKET ✦ FUNDRAISING ✦ MARKET
-            ENTRY ✦ ADVISORY ✦
+            <span>VENTURE BUILDING ✦ PRODUCT STRATEGY ✦ GO-TO-MARKET ✦ FUNDRAISING ✦ MARKET ENTRY ✦ ADVISORY ✦&nbsp;</span>
+            <span>VENTURE BUILDING ✦ PRODUCT STRATEGY ✦ GO-TO-MARKET ✦ FUNDRAISING ✦ MARKET ENTRY ✦ ADVISORY ✦&nbsp;</span>
           </div>
         </div>
       </section>

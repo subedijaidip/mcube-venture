@@ -1,23 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { services, engagementModels } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services | Mcube Venture" },
-      {
-        name: "description",
-        content:
+      ...pageMeta({
+        title: "Services | Mcube Venture",
+        description:
           "Venture building, launch and go-to-market, venture deals, market entry, investment strategy and advisory — all from one partner in Nepal.",
-      },
-      { property: "og:title", content: "Services | Mcube Venture" },
-      {
-        property: "og:description",
-        content:
-          "Venture building, launch and go-to-market, venture deals, market entry, investment strategy and advisory — all from one partner in Nepal.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      }),
     ],
   }),
   component: ServicesPage,
@@ -26,7 +18,7 @@ export const Route = createFileRoute("/services")({
 function ServicesPage() {
   return (
     <main>
-      <div className="page-hero">
+      <section className="page-hero">
         <div className="wrap">
           <span className="eyebrow">
             <span></span>Services
@@ -44,7 +36,7 @@ function ServicesPage() {
             Discuss your venture →
           </Link>
         </div>
-      </div>
+      </section>
 
       <section className="section service-detail-section">
         <div className="wrap service-detail-list">

@@ -1,23 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact | Mcube Venture" },
-      {
-        name: "description",
-        content:
+      ...pageMeta({
+        title: "Contact | Mcube Venture",
+        description:
           "Tell us where your venture stands and what support would make the next move clearer. Early conversations are treated with discretion.",
-      },
-      { property: "og:title", content: "Contact | Mcube Venture" },
-      {
-        property: "og:description",
-        content:
-          "Tell us where your venture stands and what support would make the next move clearer. Early conversations are treated with discretion.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      }),
     ],
   }),
   component: ContactPage,
@@ -28,7 +20,7 @@ function ContactPage() {
 
   return (
     <main>
-      <div className="page-hero contact-hero">
+      <section className="page-hero contact-hero">
         <div className="wrap">
           <span className="eyebrow">
             <span></span>Contact
@@ -42,7 +34,7 @@ function ContactPage() {
             Tell us where the venture stands and what support would make the next move clearer.
           </p>
         </div>
-      </div>
+      </section>
 
       <section className="contact-section">
         <div className="wrap contact-grid">
@@ -62,7 +54,9 @@ function ContactPage() {
           {submitted ? (
             <div className="form-card">
               <div className="success">
-                <div style={{ fontSize: 58, color: "var(--azure)" }}>✓</div>
+                <div className="success-icon" aria-hidden="true">
+                  ✓
+                </div>
                 <h2>Thank you.</h2>
                 <p>
                   Your idea is now on our radar. We’ll review the enquiry and respond if there is

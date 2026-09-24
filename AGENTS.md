@@ -1,10 +1,5 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-<!-- LOVABLE:END -->
+# Agent notes
+
+This is the Mcube Venture marketing site (TanStack Start + Vite + Nitro).
+
+Deploy target: **Vercel**. Do not reintroduce Lovable-specific packages, CDN asset proxies, or Cloudflare-only server entry wrappers unless explicitly requested.

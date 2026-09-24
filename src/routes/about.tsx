@@ -1,23 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { processSteps, values, whyNepal } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About | Mcube Venture" },
-      {
-        name: "description",
-        content:
+      ...pageMeta({
+        title: "About | Mcube Venture",
+        description:
           "Mcube Venture is a venture studio in Nepal. Operators, not observers — we build ventures beside founders for markets that matter.",
-      },
-      { property: "og:title", content: "About | Mcube Venture" },
-      {
-        property: "og:description",
-        content:
-          "Mcube Venture is a venture studio in Nepal. Operators, not observers — we build ventures beside founders for markets that matter.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      }),
     ],
   }),
   component: AboutPage,

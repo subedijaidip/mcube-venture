@@ -1,26 +1,40 @@
 # Mcube Venture
 
-I have this right now - now need a website with Homepage, Contact Us, About Us, and Services page just with Services archive for now - not individual pages for Services.  Finalize everything in one shot! Name the company - Mcube Venture. 
+Venture studio website for Mcube Venture — homepage, about, services, and contact.
 
-Do it in one shot!
+## Stack
 
-This project was built with [Lovable](https://lovable.dev).
+- [TanStack Start](https://tanstack.com/start) (React + SSR)
+- Vite + Nitro
+- Tailwind CSS
 
-## Build with Lovable
+## Local development
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2fed5c8b-7640-4730-a2ce-bc26921f600a).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js 20+.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+## Deploy to Vercel
+
+1. Push this repo to GitHub.
+2. Import the project at [vercel.com/new](https://vercel.com/new).
+3. Vercel detects TanStack Start / Nitro automatically.
+4. Keep **Build Command** as `npm run build` (default).
+5. Deploy.
+
+Optional environment variable:
+
+| Name | Purpose |
+|------|---------|
+| `VITE_SITE_URL` | Canonical site origin for absolute Open Graph URLs, e.g. `https://mcubeventure.com`. If unset, production Vercel URLs are used when available. |
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Local dev server |
+| `npm run build` | Production build |
+| `npm run preview` | Preview the production build |

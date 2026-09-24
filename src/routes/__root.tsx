@@ -10,7 +10,7 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import { pageMeta } from "../lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -37,9 +37,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -100,11 +97,34 @@ function SiteHeader() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onResize = () => {
+      if (window.matchMedia("(min-width: 981px)").matches) setOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
+
   return (
     <header className="nav">
+      <div
+        className={"nav-backdrop" + (open ? " open" : "")}
+        onClick={close}
+        aria-hidden="true"
+      />
       <div className="wrap nav-inner">
         <Brand />
-        <nav className={"nav-links" + (open ? " open" : "")}>
+        <nav className={"nav-links" + (open ? " open" : "")} aria-label="Primary">
           {navItems.map((item) => (
             <Link
               key={item.to}
@@ -120,8 +140,18 @@ function SiteHeader() {
             Start a conversation ↗
           </Link>
         </nav>
-        <button className="menu" aria-label="Toggle navigation" onClick={() => setOpen((o) => !o)}>
-          ☰
+        <button
+          className="menu"
+          type="button"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span className="menu-icon" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
         </button>
       </div>
     </header>
@@ -170,23 +200,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mcube Venture | Venture Studio in Nepal" },
-      {
-        name: "description",
-        content:
-          "We help founders validate ideas, build products, launch ventures and prepare for investment from Nepal.",
-      },
       { name: "author", content: "Mcube Venture" },
-      { property: "og:title", content: "Mcube Venture | Venture Studio in Nepal" },
-      {
-        property: "og:description",
-        content:
+      ...pageMeta({
+        title: "Mcube Venture | Venture Studio in Nepal",
+        description:
           "We help founders validate ideas, build products, launch ventures and prepare for investment from Nepal.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      }),
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
