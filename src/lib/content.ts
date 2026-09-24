@@ -1,5 +1,7 @@
+import type { ServiceIconId } from "@/components/service-icon";
+
 export type Service = {
-  icon: string;
+  icon: ServiceIconId;
   name: string;
   summary: string;
   detail: string;
@@ -8,42 +10,42 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    icon: "◇",
+    icon: "venture-building",
     name: "Venture Building",
     summary: "Turn a promising idea into a validated product and practical business model.",
     detail: "Turn the idea into something people can use.",
     bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
   },
   {
-    icon: "↗",
+    icon: "go-to-market",
     name: "Launch & Go-to-Market",
     summary: "Connect your audience, offer, message and channels for early traction.",
     detail: "Enter the market with a plan.",
     bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
   },
   {
-    icon: "↗",
+    icon: "venture-deals",
     name: "Venture Deals",
     summary: "Build investor readiness, sharpen the narrative and approach fundraising with focus.",
     detail: "Prepare for serious capital conversations.",
     bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
   },
   {
-    icon: "◎",
+    icon: "market-entry",
     name: "Market Entry",
     summary: "Enter Nepal or selected markets with context, research and partnerships.",
     detail: "Understand the market before entering it.",
     bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
   },
   {
-    icon: "⌖",
+    icon: "investment-strategy",
     name: "Investment Strategy",
     summary: "Assess opportunities with clearer market, founder and portfolio insight.",
     detail: "Better decisions begin with sharper context.",
     bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
   },
   {
-    icon: "▧",
+    icon: "mentorship",
     name: "Mentorship & Advisory",
     summary: "Get direct perspective on product, team, growth and capital.",
     detail: "Perspective beyond templates.",

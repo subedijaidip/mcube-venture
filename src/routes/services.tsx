@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { services, engagementModels } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
+import { ServiceIcon } from "@/components/service-icon";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -44,7 +45,7 @@ function ServicesPage() {
             <article className="service-detail" key={s.name}>
               <div className="detail-number">0{i + 1}</div>
               <div className="detail-copy">
-                <i className="icon">{s.icon}</i>
+                <ServiceIcon id={s.icon} className="service-icon service-icon-lg" size={28} />
                 <h2>{s.name}</h2>
                 <h3>{s.detail}</h3>
                 <p>{s.summary}</p>

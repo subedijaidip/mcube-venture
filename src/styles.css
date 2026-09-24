@@ -362,20 +362,23 @@ p:last-child {
 .hero-art {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      105deg,
-      var(--navy) 0%,
-      rgb(7 21 47 / 0.94) 38%,
-      rgb(7 21 47 / 0.35) 68%,
-      rgb(7 21 47 / 0.55) 100%
-    ),
-    var(--hero-img) center / cover no-repeat;
+  /* Background image is set inline so production never depends on CSS custom-property url() */
+  background-color: var(--navy);
+  z-index: 0;
+}
+
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: transparent;
 }
 
 .hero-grid {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background-image:
     linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
@@ -388,11 +391,18 @@ p:last-child {
   padding-top: calc(var(--nav-h) + 72px);
   padding-bottom: 64px;
   position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
   gap: 48px;
   align-items: end;
   flex: 1;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
 }
 
 .eyebrow {
@@ -612,6 +622,10 @@ p:last-child {
     opacity: 0;
     transform: translateY(20px);
   }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ─── Sections ─────────────────────────────────────── */
@@ -754,6 +768,30 @@ p:last-child {
   place-items: center;
   font-size: 14px;
   transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.service-icon {
+  display: block;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.service-card .service-icon {
+  transition: color 0.25s, transform 0.25s;
+}
+
+.service-card:hover .service-icon {
+  transform: translateY(-1px);
+}
+
+.service-icon-lg {
+  margin-bottom: 20px;
+  color: var(--azure);
+}
+
+.detail-copy > .service-icon {
+  color: var(--azure);
+  margin-bottom: 20px;
 }
 
 .icon {
@@ -1339,12 +1377,6 @@ footer {
   padding-top: 6px;
 }
 
-.detail-copy > .icon {
-  color: var(--azure);
-  margin-bottom: 20px;
-  font-size: 22px;
-}
-
 .detail-copy h2 {
   font-size: clamp(1.75rem, 3vw, 2.35rem);
   max-width: none;
@@ -1671,14 +1703,20 @@ footer {
   }
 
   .hero-art {
-    background:
-      linear-gradient(
-        180deg,
-        var(--navy) 8%,
-        rgb(7 21 47 / 0.82) 55%,
-        var(--navy) 100%
-      ),
-      var(--hero-img) center / cover;
+    background-position: 62% center !important;
+  }
+
+  .hero-art::after {
+    background: linear-gradient(
+      180deg,
+      rgb(7 21 47 / 0.55) 0%,
+      rgb(7 21 47 / 0.35) 45%,
+      rgb(7 21 47 / 0.82) 100%
+    );
+  }
+
+  .hero-copy {
+    max-width: 36rem;
   }
 
   .hero h1 {
@@ -1966,7 +2004,9 @@ footer {
   .delay-2,
   .ticker > div,
   .live-dot {
-    animation: none;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .service-card,

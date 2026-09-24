@@ -1,7 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import heroImage from "@/assets/mcube-hero.png";
 import { services, processSteps, audiences } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
+import { ServiceIcon } from "@/components/service-icon";
+
+const HERO_IMAGE = "/hero.png";
+const HERO_ART_STYLE = {
+  backgroundImage: [
+    "linear-gradient(105deg, #07152f 0%, rgba(7,21,47,0.94) 38%, rgba(7,21,47,0.35) 68%, rgba(7,21,47,0.55) 100%)",
+    `url(${HERO_IMAGE})`,
+  ].join(", "),
+  backgroundPosition: "center",
+  backgroundSize: "cover",
+  backgroundRepeat: "no-repeat",
+} as const;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,11 +31,8 @@ function Index() {
   return (
     <main>
       <section className="hero">
-        <div
-          className="hero-art"
-          style={{ ["--hero-img" as string]: `url('${heroImage}')` }}
-        ></div>
-        <div className="hero-grid"></div>
+        <div className="hero-art" style={HERO_ART_STYLE} aria-hidden="true" />
+        <div className="hero-grid" aria-hidden="true" />
         <div className="wrap hero-inner">
           <div className="hero-copy reveal">
             <div className="eyebrow">
@@ -48,7 +56,7 @@ function Index() {
               </Link>
             </div>
           </div>
-          <div className="hero-card glass reveal delay-2">
+          <aside className="hero-card glass reveal delay-2" aria-label="Our build path">
             <span>OUR BUILD PATH</span>
             <ol>
               <li>
@@ -70,7 +78,7 @@ function Index() {
             <div className="hero-card-foot">
               <span className="live-dot"></span>Currently building in health-tech
             </div>
-          </div>
+          </aside>
         </div>
         <div className="ticker" aria-hidden="true">
           <div>
@@ -120,7 +128,7 @@ function Index() {
               <Link to="/services" key={s.name} className="service-card">
                 <div className="service-top">
                   <span>0{i + 1}</span>
-                  <i className="icon">{s.icon}</i>
+                  <ServiceIcon id={s.icon} size={20} />
                 </div>
                 <h3>{s.name}</h3>
                 <p>{s.summary}</p>
