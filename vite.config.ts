@@ -9,9 +9,19 @@ export default defineConfig({
   plugins: [
     viteTsConfigPaths({ projects: ["./tsconfig.json"] }),
     tailwindcss(),
+    // Order matters for Vercel: Start → Nitro → React
     tanstackStart(),
-    // On Vercel, Nitro auto-selects the vercel preset.
     nitro(),
     viteReact(),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules/lucide-react")) return "lucide";
+          return undefined;
+        },
+      },
+    },
+  },
 });
