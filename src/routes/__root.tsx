@@ -89,22 +89,16 @@ const navItems = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
+  { to: "/portfolio", label: "Portfolio" },
+  { to: "/insights", label: "Insights" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
-function Brand({ light = false }: { light?: boolean }) {
+function Brand({ variant = "on-dark" }: { variant?: "on-dark" | "on-light" }) {
+  const src = variant === "on-light" ? "/brand/logo-light.svg" : "/brand/logo-white.svg";
   return (
-    <Link to="/" className={"brand" + (light ? " light-brand" : "")}>
-      <span className="brand-mark">
-        <i></i>
-        <i></i>
-        <i></i>
-      </span>
-      <b>
-        MCUBE
-        <br />
-        VENTURE
-      </b>
+    <Link to="/" className={"brand brand-" + variant}>
+      <img src={src} alt="mcube ventures" className="brand-logo" width={168} height={84} />
     </Link>
   );
 }
@@ -184,7 +178,7 @@ function SiteFooter() {
     <footer>
       <div className="wrap footer-grid">
         <div>
-          <Brand light />
+          <Brand variant="on-dark" />
           <p>From an ambitious idea to a venture built for growth.</p>
         </div>
         <div>
@@ -192,6 +186,8 @@ function SiteFooter() {
           <Link to="/">Home</Link>
           <Link to="/about">About</Link>
           <Link to="/services">Services</Link>
+          <Link to="/portfolio">Portfolio</Link>
+          <Link to="/insights">Insights</Link>
         </div>
         <div>
           <small>CONNECT</small>
@@ -210,7 +206,6 @@ function SiteFooter() {
       </div>
       <div className="wrap copyright">
         <span>© 2026 Mcube Venture</span>
-        <span>General information only. Not financial or investment advice.</span>
       </div>
     </footer>
   );

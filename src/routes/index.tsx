@@ -51,8 +51,8 @@ function Index() {
               <Link className="button button-lime" to="/contact">
                 Build with us →
               </Link>
-              <Link className="text-link" to="/about">
-                Who we are ›
+              <Link className="text-link" to="/portfolio">
+                Explore our work ›
               </Link>
             </div>
           </div>
@@ -215,7 +215,7 @@ function Index() {
               <span>Brand</span>
               <span>Go-to-market</span>
             </div>
-            <Link className="button button-navy" to="/about">
+            <Link className="button button-navy" to="/portfolio">
               Discover Momions →
             </Link>
           </div>

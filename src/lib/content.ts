@@ -88,3 +88,90 @@ export const whyNepal = [
   { no: "03", name: "Lessons that travel", desc: "What works here is built to scale into similar markets." },
   { no: "04", name: "Community over competition", desc: "A growing ecosystem means every venture we build strengthens the whole." },
 ];
+
+export type PortfolioItem = {
+  cat: "Health-tech" | "Open call";
+  name: string;
+  stage: string;
+  desc: string;
+  featured?: boolean;
+  tags: string[];
+};
+
+export const portfolioFilters = ["All", "Health-tech", "Open call"] as const;
+
+export const portfolioItems: PortfolioItem[] = [
+  {
+    cat: "Health-tech",
+    name: "Momions",
+    stage: "Launching soon",
+    desc: "A maternal health platform designed around mothers and families in Nepal.",
+    featured: true,
+    tags: ["Strategy", "Product", "Brand", "Go-to-market"],
+  },
+  {
+    cat: "Open call",
+    name: "Your venture could be next",
+    stage: "Now reviewing",
+    desc: "We are evaluating thoughtful ideas with committed founders in Nepal and beyond.",
+    tags: ["Strategy", "Product", "Brand", "Go-to-market"],
+  },
+];
+
+export const portfolioCriteria = [
+  { no: "01", text: "A real, clearly understood problem" },
+  { no: "02", text: "A committed and coachable team" },
+  { no: "03", text: "Evidence customers need a better solution" },
+  { no: "04", text: "A practical path to market" },
+  { no: "05", text: "Potential for sustainable growth and impact" },
+];
+
+export type InsightPost = {
+  category: string;
+  title: string;
+  readTime: string;
+  excerpt?: string;
+};
+
+export const featuredInsight = {
+  tag: "FEATURED INSIGHT",
+  title: "An idea is not yet a venture.",
+  summary: "What to validate before you build, and how the right questions save months of work.",
+  body: [
+    "A concept becomes a venture when its most important assumptions have been tested. Before building, speak to the people experiencing the problem, examine how they solve it today and identify what would motivate them to change.",
+    "Validation is not about collecting compliments. It is about gathering evidence that can change a product decision.",
+  ],
+};
+
+export const insightPosts: InsightPost[] = [
+  {
+    category: "Product & validation",
+    title: "Before You Build an MVP, Answer These Seven Questions",
+    readTime: "6 min read",
+  },
+  {
+    category: "Fundraising",
+    title: "What Makes a Startup Investor-Ready?",
+    readTime: "7 min read",
+  },
+  {
+    category: "Go-to-market",
+    title: "Go-to-Market Is More Than Marketing",
+    readTime: "5 min read",
+  },
+  {
+    category: "Nepal ecosystem",
+    title: "Building in Nepal: Constraints That Can Become Advantages",
+    readTime: "8 min read",
+  },
+  {
+    category: "Venture building",
+    title: "When Should a Founder Seek a Venture Studio Partner?",
+    readTime: "6 min read",
+  },
+  {
+    category: "Portfolio story",
+    title: "The Momions Build Story: Starting With Motherhood",
+    readTime: "5 min read",
+  },
+];
