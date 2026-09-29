@@ -196,6 +196,7 @@ function SiteFooter() {
           <Link to="/about">About</Link>
           <Link to="/portfolio">Portfolio</Link>
           <Link to="/insights">Insights</Link>
+          <Link to="/founder-sprint">Founder Sprint</Link>
           <Link to="/contact">Contact</Link>
         </div>
         <div>

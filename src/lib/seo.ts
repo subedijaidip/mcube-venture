@@ -50,25 +50,34 @@ export function getOgImageUrl(): string {
 export function pageMeta({
   title,
   description,
+  socialTitle = title,
+  path,
 }: {
   title: string;
   description: string;
+  socialTitle?: string;
+  path?: string;
 }) {
   const image = getOgImageUrl();
 
   return [
     { title },
     { name: "description", content: description },
-    { property: "og:title", content: title },
+    { property: "og:title", content: socialTitle },
     { property: "og:description", content: description },
     { property: "og:type", content: "website" },
     { property: "og:site_name", content: SITE.name },
+    ...(path ? [{ property: "og:url", content: `${getSiteUrl()}${path}` }] : []),
     { property: "og:image", content: image },
     { property: "og:image:width", content: OG_IMAGE_WIDTH },
     { property: "og:image:height", content: OG_IMAGE_HEIGHT },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: title },
+    { name: "twitter:title", content: socialTitle },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: image },
   ];
+}
+
+export function canonicalLink(path: string) {
+  return { rel: "canonical", href: `${getSiteUrl()}${path}` };
 }
