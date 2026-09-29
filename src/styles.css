@@ -829,6 +829,192 @@ p:last-child {
   margin: 0;
 }
 
+/* Journey */
+.journey-section {
+  background: #fff;
+}
+
+.journey-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.journey-head .section-no {
+  display: inline-block;
+}
+
+.journey-head h2 {
+  margin-inline: auto;
+}
+
+.journey-head h2 em {
+  color: var(--azure);
+}
+
+.journey-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+  margin: clamp(40px, 5vw, 56px) 0 0;
+  align-items: start;
+}
+
+.journey-card {
+  --pad: clamp(20px, 2vw, 26px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 300px;
+  padding: var(--pad);
+  background: #f7f5f0;
+  border-radius: 14px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.journey-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -24px rgb(7 21 47 / 0.35);
+}
+
+.journey-card-flip {
+  flex-direction: column-reverse;
+  margin-top: clamp(0px, 2vw, 28px);
+}
+
+.journey-copy h3 {
+  font-size: clamp(1.15rem, 1.5vw, 1.3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.journey-copy p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #5b6477;
+  margin: 0;
+}
+
+.journey-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.journey-card-flip .journey-meta {
+  flex-direction: row-reverse;
+}
+
+.journey-no {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--navy);
+  font-family: "Geist", "Inter", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.journey-no::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: calc(var(--pad) + 22px);
+  height: 1px;
+  background: rgb(7 21 47 / 0.35);
+}
+
+.journey-card-flip .journey-no::before {
+  right: auto;
+  left: 100%;
+}
+
+.journey-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 80px;
+  color: var(--ink);
+}
+
+.journey-art-blob {
+  position: absolute;
+  inset: 12px 10px 6px 18px;
+  border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%;
+  background: rgb(201 255 69 / 0.35);
+}
+
+.journey-art-main {
+  position: relative;
+}
+
+.journey-art-badge {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgb(7 21 47 / 0.14);
+}
+
+@media (max-width: 1080px) {
+  .journey-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .journey-card {
+    min-height: 240px;
+  }
+
+  .journey-card-flip {
+    margin-top: 0;
+  }
+
+  .journey-no::before {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .journey-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-card {
+    min-height: 0;
+    gap: 22px;
+  }
+
+  .journey-card-flip {
+    flex-direction: column;
+  }
+
+  .journey-card-flip .journey-meta {
+    flex-direction: row;
+  }
+}
+
 /* Momions */
 .momions-section {
   background: #fcefeb;
@@ -1201,56 +1387,53 @@ footer {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.8fr 0.7fr 1.1fr 1.3fr;
+  grid-template-columns: 1.9fr 0.8fr 1fr 1.1fr;
   gap: clamp(32px, 5vw, 56px);
 }
 
 .footer-grid > div {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  align-items: flex-start;
+  gap: 14px;
 }
 
-.footer-grid > div:first-child p {
-  color: #8f9aac;
-  max-width: 260px;
-  margin-top: 16px;
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-.footer-grid small {
+.footer-brand .footer-tagline {
+  margin-top: 8px;
+  max-width: 340px;
   font-family: "Geist", "Inter", sans-serif;
-  color: #728098;
-  letter-spacing: 0.12em;
-  font-size: 10px;
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  color: white;
+}
+
+.footer-brand p {
+  color: #8f9aac;
+  max-width: 380px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.footer-grid h4 {
+  font-family: "Geist", "Inter", sans-serif;
+  font-size: 17px;
   font-weight: 700;
-  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+  color: white;
+  margin: 0 0 6px;
 }
 
 .footer-grid a,
 .footer-grid span {
-  font-size: 14px;
-  color: #b6c0d0;
+  font-size: 15px;
+  color: #a9b3c3;
   transition: color 0.2s;
 }
 
 .footer-grid a:hover {
-  color: white;
-}
-
-.footer-note {
-  border-left: 1px solid rgb(255 255 255 / 0.12);
-  padding-left: clamp(20px, 3vw, 32px);
-}
-
-.footer-note strong {
-  font-family: "Geist", "Inter", sans-serif;
-  font-size: clamp(1.35rem, 2vw, 1.65rem);
-  font-weight: 600;
-  font-style: italic;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
   color: white;
 }
 
@@ -1780,15 +1963,11 @@ footer {
   }
 
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .footer-note {
+  .footer-brand {
     grid-column: 1 / -1;
-    border-left: 0;
-    border-top: 1px solid rgb(255 255 255 / 0.12);
-    padding-left: 0;
-    padding-top: 28px;
   }
 
   .momions-visual {

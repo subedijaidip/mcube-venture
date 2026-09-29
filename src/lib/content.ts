@@ -68,6 +68,33 @@ export const processSteps = [
   { no: "05", name: "Grow & raise", desc: "Strengthen traction and readiness." },
 ];
 
+export const journeySteps = [
+  {
+    no: "01",
+    art: "onboarding",
+    name: "Founder Onboarding",
+    desc: "We get to know you, the problem and the market, then agree on where we can help most.",
+  },
+  {
+    no: "02",
+    art: "strategy",
+    name: "Validation & Strategy",
+    desc: "Test the assumptions that matter and shape a clear model, roadmap and plan.",
+  },
+  {
+    no: "03",
+    art: "build",
+    name: "Build & Launch",
+    desc: "Create the MVP, sharpen the offer and take it to the right early market.",
+  },
+  {
+    no: "04",
+    art: "growth",
+    name: "Growth & Capital",
+    desc: "Strengthen traction and investor readiness with patient, founder-first support.",
+  },
+] as const;
+
 export const audiences = [
   { no: "01", name: "Idea-stage founders", desc: "You see a meaningful problem and need the right team to test the solution." },
   { no: "02", name: "Early-stage startups", desc: "You need stronger execution, traction or investor readiness." },

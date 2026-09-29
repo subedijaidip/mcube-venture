@@ -1,5 +1,15 @@
 const FALLBACK_SITE_URL = "https://mcubeventure.com";
 
+export const SITE = {
+  name: "Mcube Venture",
+  seoTitle: "Mcube Venture — Venture Studio & Investment Firm in Nepal",
+  tagline: "Building Nepal's Next Generation of Founders.",
+  mission:
+    "Mcube Venture is a Nepal-based venture studio and investment firm that partners with bold founders from idea to scale. We combine operational support with patient capital to build companies that solve real problems in Nepal and beyond.",
+  description:
+    "Mcube Venture builds and invests in Nepal's boldest startups. Venture studio support, patient capital, and founder-first partnership from Kathmandu.",
+} as const;
+
 function trimOrigin(value: string): string {
   return value.trim().replace(/\/$/, "");
 }
@@ -52,6 +62,7 @@ export function pageMeta({
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:type", content: "website" },
+    { property: "og:site_name", content: SITE.name },
     { property: "og:image", content: image },
     { property: "og:image:width", content: OG_IMAGE_WIDTH },
     { property: "og:image:height", content: OG_IMAGE_HEIGHT },

@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { services, processSteps, audiences } from "@/lib/content";
-import { pageMeta } from "@/lib/seo";
+import { services, journeySteps, audiences } from "@/lib/content";
+import { pageMeta, SITE } from "@/lib/seo";
 import { ServiceIcon } from "@/components/service-icon";
+import { JourneyArt } from "@/components/journey-art";
 
 const HERO_IMAGE = "/hero.png";
 const HERO_ART_STYLE = {
@@ -17,11 +18,7 @@ const HERO_ART_STYLE = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      ...pageMeta({
-        title: "Mcube Venture | Venture Studio in Nepal",
-        description:
-          "We work beside founders to validate the opportunity, build the product, take it to market and prepare the venture for investment from Nepal.",
-      }),
+      ...pageMeta({ title: SITE.seoTitle, description: SITE.description }),
     ],
   }),
   component: Index,
@@ -139,29 +136,30 @@ function Index() {
         </div>
       </section>
 
-      <section className="section process-section">
+      <section className="section journey-section">
         <div className="wrap">
-          <div className="section-head light">
-            <div>
-              <span className="section-no">03 / PROCESS</span>
-              <h2>
-                We don’t stand
-                <br />
-                on the sidelines.
-              </h2>
-            </div>
-            <p>Our model is collaborative, focused and built around action.</p>
+          <div className="journey-head">
+            <span className="section-no">03 / PROCESS</span>
+            <h2>
+              Your venture journey
+              <br />
+              <em>begins with us.</em>
+            </h2>
           </div>
-          <div className="process-line">
-            {processSteps.map((step) => (
-              <div className="process-step" key={step.no}>
-                <span>{step.no}</span>
-                <div className="process-dot"></div>
-                <h3>{step.name}</h3>
-                <p>{step.desc}</p>
-              </div>
+          <ol className="journey-grid">
+            {journeySteps.map((step, i) => (
+              <li className={"journey-card" + (i % 2 ? " journey-card-flip" : "")} key={step.no}>
+                <div className="journey-copy">
+                  <h3>{step.name}</h3>
+                  <p>{step.desc}</p>
+                </div>
+                <div className="journey-meta">
+                  <span className="journey-no">{step.no}</span>
+                  <JourneyArt id={step.art} />
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

@@ -10,7 +10,7 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { pageMeta } from "../lib/seo";
+import { pageMeta, SITE } from "../lib/seo";
 import {
   clearChunkReloadFlag,
   isChunkLoadError,
@@ -98,7 +98,7 @@ function Brand({ variant = "on-dark" }: { variant?: "on-dark" | "on-light" }) {
   const src = variant === "on-light" ? "/brand/logo-light.svg" : "/brand/logo-white.svg";
   return (
     <Link to="/" className={"brand brand-" + variant}>
-      <img src={src} alt="mcube ventures" className="brand-logo" width={168} height={84} />
+      <img src={src} alt={SITE.name} className="brand-logo" width={168} height={84} />
     </Link>
   );
 }
@@ -173,39 +173,49 @@ function SiteHeader() {
   );
 }
 
+const footerServices = [
+  "Venture Building",
+  "Launch & GTM",
+  "Venture Deals",
+  "Market Entry",
+  "Investment Strategy",
+] as const;
+
 function SiteFooter() {
   return (
     <footer>
       <div className="wrap footer-grid">
-        <div>
+        <div className="footer-brand">
           <Brand variant="on-dark" />
-          <p>From an ambitious idea to a venture built for growth.</p>
+          <strong className="footer-tagline">{SITE.tagline}</strong>
+          <p>{SITE.mission}</p>
         </div>
         <div>
-          <small>EXPLORE</small>
+          <h4>Explore</h4>
           <Link to="/">Home</Link>
           <Link to="/about">About</Link>
-          <Link to="/services">Services</Link>
           <Link to="/portfolio">Portfolio</Link>
           <Link to="/insights">Insights</Link>
+          <Link to="/contact">Contact</Link>
         </div>
         <div>
-          <small>CONNECT</small>
+          <h4>Services</h4>
+          {footerServices.map((name) => (
+            <Link key={name} to="/services">
+              {name}
+            </Link>
+          ))}
+        </div>
+        <div>
+          <h4>Connect</h4>
           <Link to="/contact">Start a conversation</Link>
           <a href="mailto:hello@mcubeventure.com">hello@mcubeventure.com</a>
           <span>Kathmandu, Nepal</span>
         </div>
-        <div className="footer-note">
-          <small>BUILDING FROM NEPAL</small>
-          <strong>
-            For markets
-            <br />
-            that matter.
-          </strong>
-        </div>
       </div>
       <div className="wrap copyright">
-        <span>© 2026 Mcube Venture</span>
+        <span>© 2026 {SITE.name}</span>
+        <span>Venture Studio &amp; Investment Firm · Kathmandu, Nepal</span>
       </div>
     </footer>
   );
@@ -217,11 +227,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "Mcube Venture" },
-      ...pageMeta({
-        title: "Mcube Venture | Venture Studio in Nepal",
-        description:
-          "We help founders validate ideas, build products, launch ventures and prepare for investment from Nepal.",
-      }),
+      ...pageMeta({ title: SITE.seoTitle, description: SITE.description }),
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
