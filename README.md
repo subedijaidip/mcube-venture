@@ -10,34 +10,45 @@ Venture studio website for Mcube Venture — homepage, about, services, and cont
 
 ## Local development
 
-Requires Node.js 20+.
+Requires Node.js 22 (pinned in `.node-version`, which Cloudflare's build image also reads).
 
 ```sh
 npm install
 npm run dev
 ```
 
-## Deploy to Vercel
+## Deploy to Cloudflare Pages
+
+The build uses Nitro's `cloudflare-pages` preset (see `vite.config.ts`). It writes a Pages-ready `dist/` folder: static files plus a `_worker.js` that server-renders every page, along with `_routes.json` and `_headers`. Project settings (compatibility date and the `nodejs_compat` flag) live in `wrangler.jsonc`.
+
+**Git integration (recommended)**
 
 1. Push this repo to GitHub.
-2. Import the project at [vercel.com/new](https://vercel.com/new).
-3. Confirm the framework preset is **TanStack Start** (see `vercel.json`).
-4. Keep **Build Command** as `npm run build`.
-5. Do **not** set a custom Output Directory — Nitro writes Vercel’s Build Output API to `.vercel/output`.
-6. Deploy.
+2. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repo.
+3. Build settings:
+   - Framework preset: **None**
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+4. Deploy, then add `mcubeventure.com` under **Custom domains**.
 
-Optional: in the Vercel project, enable **Skew Protection** (Settings → Advanced) so old tabs don’t request deleted asset hashes mid-deploy.
+**From your machine**
+
+```sh
+npx wrangler login
+npm run deploy
+```
 
 Optional environment variable:
 
 | Name | Purpose |
 |------|---------|
-| `VITE_SITE_URL` | Canonical site origin for absolute Open Graph URLs, e.g. `https://mcubeventure.com`. If unset, production Vercel URLs are used when available. |
+| `VITE_SITE_URL` | Canonical site origin for absolute canonical and Open Graph URLs. Defaults to `https://mcubeventure.com`. |
 
 ## Scripts
 
 | Command | Description |
 |---------|-------------|
 | `npm run dev` | Local dev server |
-| `npm run build` | Production build |
-| `npm run preview` | Preview the production build |
+| `npm run build` | Production build for Cloudflare Pages (`dist/`) |
+| `npm run preview:cf` | Build, then serve it locally in the Cloudflare Pages runtime |
+| `npm run deploy` | Build and deploy to Cloudflare Pages with Wrangler |

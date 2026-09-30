@@ -14,25 +14,11 @@ function trimOrigin(value: string): string {
   return value.trim().replace(/\/$/, "");
 }
 
-function httpsOrigin(hostOrUrl: string): string {
-  const cleaned = hostOrUrl.trim().replace(/^https?:\/\//, "");
-  return `https://${cleaned}`;
-}
-
-/** Canonical site origin used for absolute OG/Twitter image URLs. */
+/** Canonical site origin used for absolute canonical, OG and Twitter URLs. */
 export function getSiteUrl(): string {
   const fromEnv = import.meta.env.VITE_SITE_URL;
   if (typeof fromEnv === "string" && fromEnv.trim()) {
     return trimOrigin(fromEnv);
-  }
-
-  // Available at SSR/build time on Vercel Functions.
-  if (typeof process !== "undefined") {
-    const prod = process.env["VERCEL_PROJECT_PRODUCTION_URL"];
-    if (prod?.trim()) return httpsOrigin(prod);
-
-    const preview = process.env["VERCEL_URL"];
-    if (preview?.trim()) return httpsOrigin(preview);
   }
 
   return FALLBACK_SITE_URL;

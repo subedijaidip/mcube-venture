@@ -9,9 +9,15 @@ export default defineConfig({
   plugins: [
     viteTsConfigPaths({ projects: ["./tsconfig.json"] }),
     tailwindcss(),
-    // Order matters for Vercel: Start → Nitro → React
+    // Order matters: Start → Nitro → React
     tanstackStart(),
-    nitro(),
+    nitro({
+      preset: "cloudflare-pages",
+      cloudflare: {
+        // Cloudflare caps _routes.json at 100 rules, so exclude static folders wholesale.
+        pages: { routes: { exclude: ["/assets/*", "/brand/*"] } },
+      },
+    }),
     viteReact(),
   ],
   build: {
