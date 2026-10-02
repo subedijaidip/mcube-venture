@@ -639,6 +639,11 @@ p:last-child {
   background: white;
 }
 
+.services-section h2 em,
+.section-intro h2 em {
+  color: var(--azure);
+}
+
 .section-head {
   display: flex;
   justify-content: space-between;
@@ -2508,6 +2513,138 @@ footer {
 .modal-box p {
   color: var(--muted2);
   margin: 0 0 1em;
+}
+
+.featured-post .tag {
+  text-transform: uppercase;
+}
+
+a.post-card {
+  display: block;
+  color: inherit;
+}
+
+/* Insight article */
+.article-wrap {
+  max-width: 760px;
+}
+
+.article-back {
+  display: inline-block;
+  color: #b9c3d4;
+  font-size: 14px;
+  margin-bottom: 28px;
+  transition: color 0.2s;
+}
+
+.article-back:hover {
+  color: var(--lime);
+}
+
+.article-hero h1 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.article-hero .article-meta {
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.article-section {
+  background: white;
+}
+
+.article-body {
+  color: #2b3548;
+  font-size: clamp(1.05rem, 1.4vw, 1.125rem);
+  line-height: 1.75;
+}
+
+.article-body p {
+  margin: 0 0 1.25em;
+}
+
+.article-body h2 {
+  color: var(--ink);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  line-height: 1.15;
+  margin: 2.2em 0 0.7em;
+  text-wrap: balance;
+}
+
+.article-body h3 {
+  color: var(--ink);
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin: 1.8em 0 0.6em;
+}
+
+.article-body strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.article-body ul {
+  list-style: disc;
+  padding-left: 1.3em;
+  margin: 0 0 1.25em;
+}
+
+.article-body li {
+  margin-bottom: 0.55em;
+}
+
+.article-body li::marker {
+  color: var(--azure);
+}
+
+.article-cta {
+  margin-top: clamp(48px, 6vw, 64px);
+  background: var(--navy);
+  color: white;
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: 4px;
+}
+
+.article-cta .section-no {
+  color: var(--lime);
+}
+
+.article-cta h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+  margin: 14px 0 14px;
+  text-wrap: balance;
+}
+
+.article-cta p {
+  color: #b9c3d4;
+  margin: 0 0 26px;
+  line-height: 1.65;
+}
+
+.article-more {
+  background: var(--paper);
+}
+
+.article-more-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+}
+
+.article-more-head h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.article-more .post-grid {
+  margin-top: 32px;
 }
 
 @media (max-width: 980px) {

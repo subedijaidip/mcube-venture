@@ -38,11 +38,13 @@ export function pageMeta({
   description,
   socialTitle = title,
   path,
+  ogType = "website",
 }: {
   title: string;
   description: string;
   socialTitle?: string;
   path?: string;
+  ogType?: "website" | "article";
 }) {
   const image = getOgImageUrl();
 
@@ -51,7 +53,7 @@ export function pageMeta({
     { name: "description", content: description },
     { property: "og:title", content: socialTitle },
     { property: "og:description", content: description },
-    { property: "og:type", content: "website" },
+    { property: "og:type", content: ogType },
     { property: "og:site_name", content: SITE.name },
     ...(path ? [{ property: "og:url", content: `${getSiteUrl()}${path}` }] : []),
     { property: "og:image", content: image },

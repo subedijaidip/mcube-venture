@@ -1,45 +1,35 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
-import { featuredInsight, insightPosts } from "@/lib/content";
-import { pageMeta } from "@/lib/seo";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { InsightCard } from "@/components/insight-card";
+import { featuredInsight, insightPosts } from "@/lib/insights";
+import { canonicalLink, pageMeta } from "@/lib/seo";
+
+const PATH = "/insights";
 
 export const Route = createFileRoute("/insights")({
   head: () => ({
-    meta: [
-      ...pageMeta({
-        title: "Insights | Mcube Venture",
-        description:
-          "Practical perspectives on product, go-to-market, fundraising and building from Nepal.",
-      }),
-    ],
+    meta: pageMeta({
+      title: "Insights | Mcube Venture",
+      description:
+        "Practical perspectives on product, go-to-market, fundraising and building from Nepal.",
+      path: PATH,
+    }),
+    links: [canonicalLink(PATH)],
   }),
   component: InsightsPage,
 });
 
 function InsightsPage() {
   const [query, setQuery] = useState("");
-  const [modalOpen, setModalOpen] = useState(false);
 
   const posts = useMemo(() => {
+    const indexed = insightPosts.map((post, index) => ({ post, index }));
     const q = query.trim().toLowerCase();
-    if (!q) return insightPosts;
-    return insightPosts.filter((p) =>
-      `${p.category} ${p.title} ${p.readTime}`.toLowerCase().includes(q),
+    if (!q) return indexed;
+    return indexed.filter(({ post }) =>
+      `${post.category} ${post.title} ${post.description}`.toLowerCase().includes(q),
     );
   }, [query]);
-
-  useEffect(() => {
-    if (!modalOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setModalOpen(false);
-    };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [modalOpen]);
 
   return (
     <main>
@@ -70,16 +60,16 @@ function InsightsPage() {
         <div className="wrap">
           <article className="featured-post">
             <div>
-              <span className="tag coral">{featuredInsight.tag}</span>
+              <span className="tag coral">{featuredInsight.category}</span>
               <h2>{featuredInsight.title}</h2>
-              <p>{featuredInsight.summary}</p>
-              <button
-                type="button"
+              <p>{featuredInsight.description}</p>
+              <Link
+                to="/insights/$slug"
+                params={{ slug: featuredInsight.slug }}
                 className="button button-navy"
-                onClick={() => setModalOpen(true)}
               >
                 Read the article →
-              </button>
+              </Link>
             </div>
             <div className="featured-graphic" aria-hidden="true">
               <span>IDEA</span>
@@ -92,30 +82,8 @@ function InsightsPage() {
 
           {posts.length ? (
             <div className="post-grid">
-              {posts.map((post, i) => (
-                <article
-                  key={post.title}
-                  className="post-card"
-                  onClick={() => setModalOpen(true)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setModalOpen(true);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                >
-                  <div className={`post-art art-${i}`}>
-                    <span>0{i + 1}</span>
-                  </div>
-                  <span className="post-cat">{post.category}</span>
-                  <h3>{post.title}</h3>
-                  <div>
-                    <small>{post.readTime}</small>
-                    <span aria-hidden="true">→</span>
-                  </div>
-                </article>
+              {posts.map(({ post, index }) => (
+                <InsightCard key={post.slug} post={post} index={index} />
               ))}
             </div>
           ) : (
@@ -123,34 +91,6 @@ function InsightsPage() {
           )}
         </div>
       </section>
-
-      {modalOpen ? (
-        <div
-          className="modal open"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="insight-modal-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setModalOpen(false);
-          }}
-        >
-          <div className="modal-box">
-            <button
-              type="button"
-              className="modal-close"
-              aria-label="Close article"
-              onClick={() => setModalOpen(false)}
-            >
-              ×
-            </button>
-            <span className="tag coral">{featuredInsight.tag}</span>
-            <h2 id="insight-modal-title">{featuredInsight.title}</h2>
-            {featuredInsight.body.map((para) => (
-              <p key={para}>{para}</p>
-            ))}
-          </div>
-        </div>
-      ) : null}
     </main>
   );
 }
