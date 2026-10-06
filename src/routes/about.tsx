@@ -147,8 +147,8 @@ function AboutPage() {
             If you are ready to move an idea forward, we would like to hear where you are
             starting from.
           </p>
-          <Link className="button button-lime" to="/contact">
-            Start a conversation →
+          <Link className="button button-lime" to="/founder-sprint">
+            Pitch Your Idea →
           </Link>
           <small>Early conversations are treated with discretion.</small>
         </div>

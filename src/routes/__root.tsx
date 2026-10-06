@@ -91,7 +91,6 @@ const navItems = [
   { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Portfolio" },
   { to: "/insights", label: "Insights" },
-  { to: "/contact", label: "Contact" },
 ] as const;
 
 function Brand({ variant = "on-dark" }: { variant?: "on-dark" | "on-light" }) {
@@ -147,12 +146,12 @@ function SiteHeader() {
             </Link>
           ))}
           <Link
-            to="/contact"
+            to="/founder-sprint"
             className="nav-cta"
             activeProps={{ className: "nav-cta" }}
             onClick={close}
           >
-            Start a conversation ↗
+            Pitch Your Idea ↗
           </Link>
         </nav>
         <button
@@ -209,13 +208,18 @@ function SiteFooter() {
         </div>
         <div>
           <h4>Connect</h4>
-          <Link to="/contact">Start a conversation</Link>
+          <Link to="/founder-sprint">Pitch Your Idea</Link>
           <a href="mailto:hello@mcubeventure.com">hello@mcubeventure.com</a>
           <span>Kathmandu, Nepal</span>
         </div>
       </div>
       <div className="wrap copyright">
         <span>© 2026 {SITE.name}</span>
+        <nav className="footer-legal" aria-label="Legal">
+          <Link to="/terms">Terms &amp; Conditions</Link>
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/payments-and-refunds">Payment &amp; Refunds</Link>
+        </nav>
         <span>Venture Studio &amp; Investment Firm · Kathmandu, Nepal</span>
       </div>
     </footer>

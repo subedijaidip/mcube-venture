@@ -1,6 +1,6 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import type { ReactNode } from "react";
 import { InsightCard } from "@/components/insight-card";
+import { RichText } from "@/components/rich-text";
 import {
   CTA_LINK_LABEL,
   getInsight,
@@ -75,7 +75,9 @@ function InsightArticlePage() {
 
       <section className="section article-section">
         <div className="wrap article-wrap">
-          <article className="article-body">{renderBody(post.body)}</article>
+          <article className="article-body">
+            <RichText blocks={post.body} />
+          </article>
           <aside className="article-cta">
             <span className="section-no">Founder Sprint</span>
             <h2>{post.cta.heading}</h2>
@@ -104,41 +106,4 @@ function InsightArticlePage() {
       </section>
     </main>
   );
-}
-
-function renderBody(blocks: string[]) {
-  const out: ReactNode[] = [];
-  let list: string[] = [];
-
-  const flushList = () => {
-    if (!list.length) return;
-    out.push(
-      <ul key={`ul-${out.length}`}>
-        {list.map((item) => (
-          <li key={item}>{renderInline(item)}</li>
-        ))}
-      </ul>,
-    );
-    list = [];
-  };
-
-  blocks.forEach((block, i) => {
-    if (block.startsWith("- ")) {
-      list.push(block.slice(2));
-      return;
-    }
-    flushList();
-    if (block.startsWith("## ")) out.push(<h2 key={i}>{block.slice(3)}</h2>);
-    else if (block.startsWith("### ")) out.push(<h3 key={i}>{block.slice(4)}</h3>);
-    else out.push(<p key={i}>{renderInline(block)}</p>);
-  });
-  flushList();
-
-  return out;
-}
-
-function renderInline(text: string) {
-  return text
-    .split(/\*\*(.+?)\*\*/)
-    .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
 }

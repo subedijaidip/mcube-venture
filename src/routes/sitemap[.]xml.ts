@@ -9,7 +9,10 @@ const STATIC_PATHS = [
   "/portfolio",
   "/insights",
   "/founder-sprint",
+  "/payments-and-refunds",
   "/contact",
+  "/terms",
+  "/privacy",
 ];
 
 export const Route = createFileRoute("/sitemap.xml")({

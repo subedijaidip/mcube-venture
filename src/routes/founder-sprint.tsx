@@ -1,6 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import { Check, Plus, ShieldCheck, X } from "lucide-react";
+import { Check, ShieldCheck, X } from "lucide-react";
+import { FaqSection } from "@/components/faq-section";
+import { RichText } from "@/components/rich-text";
+import { faqJsonLd, founderSprintFaq } from "@/lib/faqs";
+import { termsDoc } from "@/lib/legal";
 import { canonicalLink, pageMeta } from "@/lib/seo";
 import {
   SPRINT_EMAIL,
@@ -9,7 +13,6 @@ import {
   priceFeatures,
   rs,
   sprintDeliverables,
-  sprintFaqs,
   sprintNonPromises,
   sprintOutcomes,
   sprintPaymentMethods,
@@ -17,7 +20,6 @@ import {
   sprintProcess,
   sprintPromises,
   sprintStages,
-  sprintTerms,
   sprintTestimonials,
   type SprintPaymentMethod,
 } from "@/lib/founder-sprint";
@@ -29,11 +31,12 @@ export const Route = createFileRoute("/founder-sprint")({
     meta: pageMeta({
       title: "Founder Sprint: Pitch Deck + GTM in 21 Days | mcubeventure",
       description:
-        "Built for Nepali founders running out of runway. Get an investor-ready pitch deck and 90-day go-to-market plan in 21 days. Rs 24,976 + VAT. 50/50 payment.",
+        "Built for Nepali founders running out of runway. Get an investor-ready pitch deck and 90-day go-to-market plan in 21 days. Rs 24,976 + VAT. Full refund after session 1.",
       socialTitle: "The Founder Sprint: 21 days from messy to investor-ready.",
       path: PATH,
     }),
     links: [canonicalLink(PATH)],
+    scripts: [{ type: "application/ld+json", children: faqJsonLd(founderSprintFaq) }],
   }),
   component: FounderSprintPage,
 });
@@ -317,8 +320,7 @@ function FounderSprintPage() {
                 <div className="fs-price-vat">+ 13% VAT. Total {rs(SPRINT_PRICE.total)}</div>
                 <div className="fs-split">
                   <Check size={14} strokeWidth={2.5} aria-hidden="true" />
-                  Split: {rs(SPRINT_PRICE.firstInstallment)} now +{" "}
-                  {rs(SPRINT_PRICE.secondInstallment)} on delivery
+                  Full refund within 24 hours of your first session
                 </div>
               </div>
               <div className="fs-final-actions">
@@ -334,21 +336,13 @@ function FounderSprintPage() {
         </div>
       </section>
 
-      <section className="section fs-faq">
-        <div className="wrap">
-          <div className="fs-head">
-            <span className="section-no">QUESTIONS</span>
-            <h2>
-              Before you <em>book.</em>
-            </h2>
-          </div>
-          <FaqList />
-          <p className="fs-vat-badge">
-            <ShieldCheck size={16} aria-hidden="true" />
-            PAN/VAT Registered · Nepal
-          </p>
-        </div>
-      </section>
+      <FaqSection content={founderSprintFaq} onCtaClick={openBooking}>
+        <p className="fs-vat-badge">
+          <ShieldCheck size={16} aria-hidden="true" />
+          PAN/VAT Registered · Nepal ·{" "}
+          <Link to="/payments-and-refunds">Payment &amp; refund policy</Link>
+        </p>
+      </FaqSection>
 
       <BookingModal
         open={bookingOpen}
@@ -365,33 +359,6 @@ function FounderSprintPage() {
         setAgreed={setAgreed}
       />
     </main>
-  );
-}
-
-function FaqList() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-  return (
-    <div className="fs-faq-list">
-      {sprintFaqs.map((f, i) => {
-        const open = openIndex === i;
-        return (
-          <div className={"fs-faq-item" + (open ? " open" : "")} key={f.q}>
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls={`fs-faq-${i}`}
-              onClick={() => setOpenIndex(open ? null : i)}
-            >
-              {f.q}
-              <Plus size={20} aria-hidden="true" />
-            </button>
-            <div className="fs-faq-a" id={`fs-faq-${i}`} hidden={!open}>
-              <p>{f.a}</p>
-            </div>
-          </div>
-        );
-      })}
-    </div>
   );
 }
 
@@ -427,7 +394,7 @@ function BookingModal({ open, onClose, agreed, setAgreed, onOpenTerms, termsOpen
       `Stage: ${field("stage")}`,
       `Payment preference: ${methodName}`,
       "",
-      `Total: ${rs(SPRINT_PRICE.total)} (${rs(SPRINT_PRICE.firstInstallment)} now + ${rs(SPRINT_PRICE.secondInstallment)} on delivery)`,
+      `Total: ${rs(SPRINT_PRICE.total)} (paid in full upfront)`,
       `Terms accepted: ${new Date().toISOString()}`,
     ].join("\n");
     const href = `mailto:${SPRINT_EMAIL}?subject=${encodeURIComponent(
@@ -485,10 +452,8 @@ function BookingModal({ open, onClose, agreed, setAgreed, onOpenTerms, termsOpen
                 <b>{rs(SPRINT_PRICE.total)}</b>
               </div>
               <div className="fs-split-row">
-                <span>Split payment available</span>
-                <span>
-                  {rs(SPRINT_PRICE.firstInstallment)} + {rs(SPRINT_PRICE.secondInstallment)}
-                </span>
+                <span>Paid in full upfront</span>
+                <span>Full refund after session 1</span>
               </div>
             </div>
 
@@ -553,7 +518,8 @@ function BookingModal({ open, onClose, agreed, setAgreed, onOpenTerms, termsOpen
               Confirm Booking: {rs(SPRINT_PRICE.total)}
             </button>
             <p className="fs-modal-note">
-              50% advance, 50% on delivery. Full refund available after first session.
+              Full payment upfront secures your slot. Full refund within 24 hours of the first
+              session. <Link to="/payments-and-refunds">Payment &amp; refund policy</Link>
               <br />
               We'll respond within 4 hours during business days.
             </p>
@@ -586,32 +552,10 @@ function TermsModal({
           ×
         </button>
         <h2 id="fs-terms-title">Terms &amp; Conditions</h2>
-        <span className="fs-terms-updated">Last updated: 29 September 2026</span>
-        <p>
-          These Terms and Conditions ("Terms") govern your use of the 21-Day Founder Sprint service
-          ("Service") provided by mcubeventure.com ("Company", "we", "us", or "our"). By booking the
-          Service, you ("Client", "you") agree to these Terms.
-        </p>
-        {sprintTerms.map((section) => (
-          <section key={section.heading}>
-            <h3>{section.heading}</h3>
-            {section.blocks.map((block, i) =>
-              block.list ? (
-                <ul key={i}>
-                  {block.list.map((li) => (
-                    <li key={li}>{li}</li>
-                  ))}
-                </ul>
-              ) : block.highlight ? (
-                <p key={i} className="fs-terms-highlight">
-                  {block.highlight}
-                </p>
-              ) : (
-                <p key={i}>{block.p}</p>
-              ),
-            )}
-          </section>
-        ))}
+        <span className="fs-terms-updated">
+          Last updated: {termsDoc.updated} · <a href="/terms">Open full page</a>
+        </span>
+        <RichText blocks={termsDoc.body} baseLevel={3} numberedHeadings />
         <label className="fs-terms-check fs-terms-accept">
           <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
           <span>

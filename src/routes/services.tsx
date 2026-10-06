@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { services, engagementModels } from "@/lib/content";
+import { faqJsonLd, servicesFaq } from "@/lib/faqs";
 import { pageMeta } from "@/lib/seo";
+import { FaqSection } from "@/components/faq-section";
 import { ServiceIcon } from "@/components/service-icon";
 
 export const Route = createFileRoute("/services")({
@@ -12,6 +14,7 @@ export const Route = createFileRoute("/services")({
           "Venture building, launch and go-to-market, venture deals, market entry, investment strategy and advisory — all from one partner in Nepal.",
       }),
     ],
+    scripts: [{ type: "application/ld+json", children: faqJsonLd(servicesFaq) }],
   }),
   component: ServicesPage,
 });
@@ -79,6 +82,8 @@ function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection content={servicesFaq} />
     </main>
   );
 }

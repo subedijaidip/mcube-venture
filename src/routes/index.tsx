@@ -1,6 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Check } from "lucide-react";
 import { services, journeySteps, audiences } from "@/lib/content";
+import { faqJsonLd, homeFaq } from "@/lib/faqs";
+import { SPRINT_PRICE, priceFeatures, rs } from "@/lib/founder-sprint";
 import { pageMeta, SITE } from "@/lib/seo";
+import { FaqSection } from "@/components/faq-section";
 import { ServiceIcon } from "@/components/service-icon";
 import { JourneyArt } from "@/components/journey-art";
 
@@ -20,6 +24,7 @@ export const Route = createFileRoute("/")({
     meta: [
       ...pageMeta({ title: SITE.seoTitle, description: SITE.description }),
     ],
+    scripts: [{ type: "application/ld+json", children: faqJsonLd(homeFaq) }],
   }),
   component: Index,
 });
@@ -258,6 +263,47 @@ function Index() {
             Share your idea →
           </Link>
           <small>Early conversations are treated with discretion.</small>
+        </div>
+      </section>
+
+      <FaqSection content={homeFaq} />
+
+      <section className="sprint-cta" aria-labelledby="sprint-cta-title">
+        <div className="wrap sprint-cta-inner">
+          <div className="sprint-cta-copy">
+            <span className="sprint-cta-kicker">Founder Sprint · 21 days</span>
+            <h2 id="sprint-cta-title">
+              Get investor-ready in <em>21 days.</em>
+            </h2>
+            <p>
+              An investor-ready pitch deck and a 90-day go-to-market plan, built with you, not for
+              you. Only 5 founders per month.
+            </p>
+            <div className="sprint-cta-actions">
+              <Link className="button button-navy" to="/founder-sprint">
+                Book the Founder Sprint →
+              </Link>
+              <Link className="sprint-cta-link" to="/payments-and-refunds">
+                Payment &amp; refund policy
+              </Link>
+            </div>
+          </div>
+          <div className="sprint-cta-card">
+            <span className="sprint-cta-label">Complete Sprint</span>
+            <div className="sprint-cta-price">
+              <span>Rs</span>
+              <strong>{SPRINT_PRICE.subtotal.toLocaleString("en-IN")}</strong>
+            </div>
+            <small>+ 13% VAT. Total {rs(SPRINT_PRICE.total)}</small>
+            <ul>
+              {priceFeatures.slice(0, 4).map((item) => (
+                <li key={item}>
+                  <Check size={15} strokeWidth={3} aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
     </main>
