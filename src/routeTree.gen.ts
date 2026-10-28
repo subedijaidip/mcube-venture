@@ -14,12 +14,14 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FounderSprintRouteImport } from './routes/founder-sprint'
 import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as InvestmentStrategyRouteImport } from './routes/investment-strategy'
 import { Route as PaymentsAndRefundsRouteImport } from './routes/payments-and-refunds'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VentureDealsRouteImport } from './routes/venture-deals'
 import { Route as InsightsSlugRouteImport } from './routes/insights_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -45,6 +47,11 @@ const FounderSprintRoute = FounderSprintRouteImport.update({
 const InsightsRoute = InsightsRouteImport.update({
   id: '/insights',
   path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvestmentStrategyRoute = InvestmentStrategyRouteImport.update({
+  id: '/investment-strategy',
+  path: '/investment-strategy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaymentsAndRefundsRoute = PaymentsAndRefundsRouteImport.update({
@@ -77,6 +84,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VentureDealsRoute = VentureDealsRouteImport.update({
+  id: '/venture-deals',
+  path: '/venture-deals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InsightsSlugRoute = InsightsSlugRouteImport.update({
   id: '/insights_/$slug',
   path: '/insights/$slug',
@@ -89,12 +101,14 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/founder-sprint': typeof FounderSprintRoute
   '/insights': typeof InsightsRoute
+  '/investment-strategy': typeof InvestmentStrategyRoute
   '/payments-and-refunds': typeof PaymentsAndRefundsRoute
   '/portfolio': typeof PortfolioRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/venture-deals': typeof VentureDealsRoute
   '/insights/$slug': typeof InsightsSlugRoute
 }
 export interface FileRoutesByTo {
@@ -103,12 +117,14 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/founder-sprint': typeof FounderSprintRoute
   '/insights': typeof InsightsRoute
+  '/investment-strategy': typeof InvestmentStrategyRoute
   '/payments-and-refunds': typeof PaymentsAndRefundsRoute
   '/portfolio': typeof PortfolioRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/venture-deals': typeof VentureDealsRoute
   '/insights/$slug': typeof InsightsSlugRoute
 }
 export interface FileRoutesById {
@@ -118,12 +134,14 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/founder-sprint': typeof FounderSprintRoute
   '/insights': typeof InsightsRoute
+  '/investment-strategy': typeof InvestmentStrategyRoute
   '/payments-and-refunds': typeof PaymentsAndRefundsRoute
   '/portfolio': typeof PortfolioRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/venture-deals': typeof VentureDealsRoute
   '/insights_/$slug': typeof InsightsSlugRoute
 }
 export interface FileRouteTypes {
@@ -134,12 +152,14 @@ export interface FileRouteTypes {
     | '/contact'
     | '/founder-sprint'
     | '/insights'
+    | '/investment-strategy'
     | '/payments-and-refunds'
     | '/portfolio'
     | '/privacy'
     | '/services'
     | '/sitemap.xml'
     | '/terms'
+    | '/venture-deals'
     | '/insights/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -148,12 +168,14 @@ export interface FileRouteTypes {
     | '/contact'
     | '/founder-sprint'
     | '/insights'
+    | '/investment-strategy'
     | '/payments-and-refunds'
     | '/portfolio'
     | '/privacy'
     | '/services'
     | '/sitemap.xml'
     | '/terms'
+    | '/venture-deals'
     | '/insights/$slug'
   id:
     | '__root__'
@@ -162,12 +184,14 @@ export interface FileRouteTypes {
     | '/contact'
     | '/founder-sprint'
     | '/insights'
+    | '/investment-strategy'
     | '/payments-and-refunds'
     | '/portfolio'
     | '/privacy'
     | '/services'
     | '/sitemap.xml'
     | '/terms'
+    | '/venture-deals'
     | '/insights_/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -177,12 +201,14 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FounderSprintRoute: typeof FounderSprintRoute
   InsightsRoute: typeof InsightsRoute
+  InvestmentStrategyRoute: typeof InvestmentStrategyRoute
   PaymentsAndRefundsRoute: typeof PaymentsAndRefundsRoute
   PortfolioRoute: typeof PortfolioRoute
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  VentureDealsRoute: typeof VentureDealsRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
 }
 
@@ -221,6 +247,13 @@ declare module '@tanstack/react-router' {
       path: '/insights'
       fullPath: '/insights'
       preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/investment-strategy': {
+      id: '/investment-strategy'
+      path: '/investment-strategy'
+      fullPath: '/investment-strategy'
+      preLoaderRoute: typeof InvestmentStrategyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/payments-and-refunds': {
@@ -265,6 +298,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/venture-deals': {
+      id: '/venture-deals'
+      path: '/venture-deals'
+      fullPath: '/venture-deals'
+      preLoaderRoute: typeof VentureDealsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/insights_/$slug': {
       id: '/insights_/$slug'
       path: '/insights/$slug'
@@ -281,12 +321,14 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FounderSprintRoute: FounderSprintRoute,
   InsightsRoute: InsightsRoute,
+  InvestmentStrategyRoute: InvestmentStrategyRoute,
   PaymentsAndRefundsRoute: PaymentsAndRefundsRoute,
   PortfolioRoute: PortfolioRoute,
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  VentureDealsRoute: VentureDealsRoute,
   InsightsSlugRoute: InsightsSlugRoute,
 }
 export const routeTree = rootRouteImport

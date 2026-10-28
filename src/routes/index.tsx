@@ -127,7 +127,7 @@ function Index() {
           </div>
           <div className="service-grid">
             {services.map((s, i) => (
-              <Link to="/services" key={s.name} className="service-card">
+              <Link to={s.href} key={s.name} className="service-card">
                 <div className="service-top">
                   <span>0{i + 1}</span>
                   <ServiceIcon id={s.icon} size={20} />

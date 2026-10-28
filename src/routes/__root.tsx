@@ -173,11 +173,11 @@ function SiteHeader() {
 }
 
 const footerServices = [
-  "Venture Building",
-  "Launch & GTM",
-  "Venture Deals",
-  "Market Entry",
-  "Investment Strategy",
+  { name: "Venture Building", to: "/services" },
+  { name: "Launch & GTM", to: "/services" },
+  { name: "Venture Deals", to: "/venture-deals" },
+  { name: "Market Entry", to: "/services" },
+  { name: "Investment Strategy", to: "/investment-strategy" },
 ] as const;
 
 function SiteFooter() {
@@ -200,9 +200,9 @@ function SiteFooter() {
         </div>
         <div>
           <h4>Services</h4>
-          {footerServices.map((name) => (
-            <Link key={name} to="/services">
-              {name}
+          {footerServices.map((item) => (
+            <Link key={item.name} to={item.to}>
+              {item.name}
             </Link>
           ))}
         </div>

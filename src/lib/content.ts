@@ -1,11 +1,14 @@
 import type { ServiceIconId } from "@/components/service-icon";
 
+export type ServiceHref = "/services" | "/venture-deals" | "/investment-strategy";
+
 export type Service = {
   icon: ServiceIconId;
   name: string;
   summary: string;
   detail: string;
   bullets: string[];
+  href: ServiceHref;
 };
 
 export const services: Service[] = [
@@ -15,6 +18,7 @@ export const services: Service[] = [
     summary: "Turn a promising idea into a validated product and practical business model.",
     detail: "Turn the idea into something people can use.",
     bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
+    href: "/services",
   },
   {
     icon: "go-to-market",
@@ -22,13 +26,21 @@ export const services: Service[] = [
     summary: "Connect your audience, offer, message and channels for early traction.",
     detail: "Enter the market with a plan.",
     bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
+    href: "/services",
   },
   {
     icon: "venture-deals",
     name: "Venture Deals",
     summary: "Build investor readiness, sharpen the narrative and approach fundraising with focus.",
     detail: "Prepare for serious capital conversations.",
-    bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
+    bullets: [
+      "Investor readiness assessment",
+      "Narrative and pitch sharpening",
+      "Financial model and projections",
+      "Investor targeting and outreach prep",
+      "Term sheet and negotiation support",
+    ],
+    href: "/venture-deals",
   },
   {
     icon: "market-entry",
@@ -36,13 +48,21 @@ export const services: Service[] = [
     summary: "Enter Nepal or selected markets with context, research and partnerships.",
     detail: "Understand the market before entering it.",
     bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
+    href: "/services",
   },
   {
     icon: "investment-strategy",
     name: "Investment Strategy",
     summary: "Assess opportunities with clearer market, founder and portfolio insight.",
     detail: "Better decisions begin with sharper context.",
-    bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
+    bullets: [
+      "Investment thesis development",
+      "Deal sourcing and screening",
+      "Founder and market diligence",
+      "Portfolio construction strategy",
+      "Exit and follow-on planning",
+    ],
+    href: "/investment-strategy",
   },
   {
     icon: "mentorship",
@@ -50,6 +70,7 @@ export const services: Service[] = [
     summary: "Get direct perspective on product, team, growth and capital.",
     detail: "Perspective beyond templates.",
     bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
+    href: "/services",
   },
 ];
 

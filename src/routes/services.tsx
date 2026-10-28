@@ -52,6 +52,11 @@ function ServicesPage() {
                 <h2>{s.name}</h2>
                 <h3>{s.detail}</h3>
                 <p>{s.summary}</p>
+                {s.href !== "/services" ? (
+                  <Link className="text-link dark" to={s.href}>
+                    Explore {s.name} →
+                  </Link>
+                ) : null}
               </div>
               <ul>
                 {s.bullets.map((b) => (
