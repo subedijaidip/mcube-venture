@@ -15,12 +15,16 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FounderSprintRouteImport } from './routes/founder-sprint'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as InvestmentStrategyRouteImport } from './routes/investment-strategy'
+import { Route as LaunchGtmRouteImport } from './routes/launch-gtm'
+import { Route as MarketEntryRouteImport } from './routes/market-entry'
+import { Route as MentorshipAdvisoryRouteImport } from './routes/mentorship-advisory'
 import { Route as PaymentsAndRefundsRouteImport } from './routes/payments-and-refunds'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VentureBuildingRouteImport } from './routes/venture-building'
 import { Route as VentureDealsRouteImport } from './routes/venture-deals'
 import { Route as InsightsSlugRouteImport } from './routes/insights_.$slug'
 
@@ -54,6 +58,21 @@ const InvestmentStrategyRoute = InvestmentStrategyRouteImport.update({
   path: '/investment-strategy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LaunchGtmRoute = LaunchGtmRouteImport.update({
+  id: '/launch-gtm',
+  path: '/launch-gtm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketEntryRoute = MarketEntryRouteImport.update({
+  id: '/market-entry',
+  path: '/market-entry',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentorshipAdvisoryRoute = MentorshipAdvisoryRouteImport.update({
+  id: '/mentorship-advisory',
+  path: '/mentorship-advisory',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PaymentsAndRefundsRoute = PaymentsAndRefundsRouteImport.update({
   id: '/payments-and-refunds',
   path: '/payments-and-refunds',
@@ -84,6 +103,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VentureBuildingRoute = VentureBuildingRouteImport.update({
+  id: '/venture-building',
+  path: '/venture-building',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VentureDealsRoute = VentureDealsRouteImport.update({
   id: '/venture-deals',
   path: '/venture-deals',
@@ -102,12 +126,16 @@ export interface FileRoutesByFullPath {
   '/founder-sprint': typeof FounderSprintRoute
   '/insights': typeof InsightsRoute
   '/investment-strategy': typeof InvestmentStrategyRoute
+  '/launch-gtm': typeof LaunchGtmRoute
+  '/market-entry': typeof MarketEntryRoute
+  '/mentorship-advisory': typeof MentorshipAdvisoryRoute
   '/payments-and-refunds': typeof PaymentsAndRefundsRoute
   '/portfolio': typeof PortfolioRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/venture-building': typeof VentureBuildingRoute
   '/venture-deals': typeof VentureDealsRoute
   '/insights/$slug': typeof InsightsSlugRoute
 }
@@ -118,12 +146,16 @@ export interface FileRoutesByTo {
   '/founder-sprint': typeof FounderSprintRoute
   '/insights': typeof InsightsRoute
   '/investment-strategy': typeof InvestmentStrategyRoute
+  '/launch-gtm': typeof LaunchGtmRoute
+  '/market-entry': typeof MarketEntryRoute
+  '/mentorship-advisory': typeof MentorshipAdvisoryRoute
   '/payments-and-refunds': typeof PaymentsAndRefundsRoute
   '/portfolio': typeof PortfolioRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/venture-building': typeof VentureBuildingRoute
   '/venture-deals': typeof VentureDealsRoute
   '/insights/$slug': typeof InsightsSlugRoute
 }
@@ -135,12 +167,16 @@ export interface FileRoutesById {
   '/founder-sprint': typeof FounderSprintRoute
   '/insights': typeof InsightsRoute
   '/investment-strategy': typeof InvestmentStrategyRoute
+  '/launch-gtm': typeof LaunchGtmRoute
+  '/market-entry': typeof MarketEntryRoute
+  '/mentorship-advisory': typeof MentorshipAdvisoryRoute
   '/payments-and-refunds': typeof PaymentsAndRefundsRoute
   '/portfolio': typeof PortfolioRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/venture-building': typeof VentureBuildingRoute
   '/venture-deals': typeof VentureDealsRoute
   '/insights_/$slug': typeof InsightsSlugRoute
 }
@@ -153,12 +189,16 @@ export interface FileRouteTypes {
     | '/founder-sprint'
     | '/insights'
     | '/investment-strategy'
+    | '/launch-gtm'
+    | '/market-entry'
+    | '/mentorship-advisory'
     | '/payments-and-refunds'
     | '/portfolio'
     | '/privacy'
     | '/services'
     | '/sitemap.xml'
     | '/terms'
+    | '/venture-building'
     | '/venture-deals'
     | '/insights/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -169,12 +209,16 @@ export interface FileRouteTypes {
     | '/founder-sprint'
     | '/insights'
     | '/investment-strategy'
+    | '/launch-gtm'
+    | '/market-entry'
+    | '/mentorship-advisory'
     | '/payments-and-refunds'
     | '/portfolio'
     | '/privacy'
     | '/services'
     | '/sitemap.xml'
     | '/terms'
+    | '/venture-building'
     | '/venture-deals'
     | '/insights/$slug'
   id:
@@ -185,12 +229,16 @@ export interface FileRouteTypes {
     | '/founder-sprint'
     | '/insights'
     | '/investment-strategy'
+    | '/launch-gtm'
+    | '/market-entry'
+    | '/mentorship-advisory'
     | '/payments-and-refunds'
     | '/portfolio'
     | '/privacy'
     | '/services'
     | '/sitemap.xml'
     | '/terms'
+    | '/venture-building'
     | '/venture-deals'
     | '/insights_/$slug'
   fileRoutesById: FileRoutesById
@@ -202,12 +250,16 @@ export interface RootRouteChildren {
   FounderSprintRoute: typeof FounderSprintRoute
   InsightsRoute: typeof InsightsRoute
   InvestmentStrategyRoute: typeof InvestmentStrategyRoute
+  LaunchGtmRoute: typeof LaunchGtmRoute
+  MarketEntryRoute: typeof MarketEntryRoute
+  MentorshipAdvisoryRoute: typeof MentorshipAdvisoryRoute
   PaymentsAndRefundsRoute: typeof PaymentsAndRefundsRoute
   PortfolioRoute: typeof PortfolioRoute
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  VentureBuildingRoute: typeof VentureBuildingRoute
   VentureDealsRoute: typeof VentureDealsRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
 }
@@ -256,6 +308,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InvestmentStrategyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/launch-gtm': {
+      id: '/launch-gtm'
+      path: '/launch-gtm'
+      fullPath: '/launch-gtm'
+      preLoaderRoute: typeof LaunchGtmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/market-entry': {
+      id: '/market-entry'
+      path: '/market-entry'
+      fullPath: '/market-entry'
+      preLoaderRoute: typeof MarketEntryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentorship-advisory': {
+      id: '/mentorship-advisory'
+      path: '/mentorship-advisory'
+      fullPath: '/mentorship-advisory'
+      preLoaderRoute: typeof MentorshipAdvisoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/payments-and-refunds': {
       id: '/payments-and-refunds'
       path: '/payments-and-refunds'
@@ -298,6 +371,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/venture-building': {
+      id: '/venture-building'
+      path: '/venture-building'
+      fullPath: '/venture-building'
+      preLoaderRoute: typeof VentureBuildingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/venture-deals': {
       id: '/venture-deals'
       path: '/venture-deals'
@@ -322,12 +402,16 @@ const rootRouteChildren: RootRouteChildren = {
   FounderSprintRoute: FounderSprintRoute,
   InsightsRoute: InsightsRoute,
   InvestmentStrategyRoute: InvestmentStrategyRoute,
+  LaunchGtmRoute: LaunchGtmRoute,
+  MarketEntryRoute: MarketEntryRoute,
+  MentorshipAdvisoryRoute: MentorshipAdvisoryRoute,
   PaymentsAndRefundsRoute: PaymentsAndRefundsRoute,
   PortfolioRoute: PortfolioRoute,
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  VentureBuildingRoute: VentureBuildingRoute,
   VentureDealsRoute: VentureDealsRoute,
   InsightsSlugRoute: InsightsSlugRoute,
 }

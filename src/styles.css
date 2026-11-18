@@ -5,7 +5,7 @@
 /*
  * Mcube Venture design system
  * Palette: navy, ink, paper, lime, coral, azure
- * Type: Geist (headings) · Inter (body)
+ * Type: Hanken Grotesk (headings + body)
  */
 @custom-variant dark (&:is(.dark *));
 
@@ -15,8 +15,8 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -99,8 +99,9 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-  font-size: 16px;
+  font-family: var(--font-sans);
+  font-size: 17.5px;
+  font-weight: 450;
   line-height: 1.65;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
@@ -129,10 +130,10 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
+  font-family: var(--font-heading);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
   margin: 0;
   color: inherit;
 }
@@ -140,9 +141,9 @@ h4 {
 h1 em,
 h2 em,
 .page-hero h1 em {
-  font-family: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 650;
   color: var(--lime);
 }
 
@@ -370,10 +371,10 @@ p:last-child {
 }
 
 .eyebrow {
-  font-family: "Geist", "Inter", sans-serif;
-  font-size: 11px;
+  font-family: var(--font-heading);
+  font-size: 13px;
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.16em;
   display: flex;
   align-items: center;
@@ -389,15 +390,16 @@ p:last-child {
 
 .hero h1,
 .page-hero h1 {
-  font-size: clamp(2.75rem, 6.5vw, 5.5rem);
-  letter-spacing: -0.055em;
+  font-size: clamp(2.85rem, 6.2vw, 5.25rem);
+  letter-spacing: -0.05em;
   margin: 24px 0;
-  max-width: 14ch;
-  font-weight: 600;
+  max-width: min(18ch, 100%);
+  font-weight: 800;
+  text-wrap: balance;
 }
 
 .hero-copy > p {
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
   line-height: 1.65;
   max-width: 36rem;
   color: #c5cde0;
@@ -419,7 +421,7 @@ p:last-child {
   border: 0;
   border-radius: 4px;
   padding: 14px 22px;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -464,7 +466,7 @@ p:last-child {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 600;
   color: white;
@@ -497,7 +499,7 @@ p:last-child {
 }
 
 .hero-card > span {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 10px;
   letter-spacing: 0.16em;
   font-weight: 600;
@@ -516,7 +518,7 @@ p:last-child {
   align-items: baseline;
   border-top: 1px solid rgb(255 255 255 / 0.12);
   padding: 12px 0;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-weight: 600;
   font-size: 15px;
   letter-spacing: -0.02em;
@@ -570,7 +572,7 @@ p:last-child {
   display: flex;
   gap: 28px;
   align-items: center;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-weight: 700;
   font-size: 12px;
   letter-spacing: 0.12em;
@@ -609,13 +611,13 @@ p:last-child {
 }
 
 .section-no {
-  font-family: "Geist", "Inter", sans-serif;
-  font-size: 11px;
+  font-family: var(--font-heading);
+  font-size: 13px;
   letter-spacing: 0.14em;
-  font-weight: 700;
+  font-weight: 750;
   color: var(--azure);
   display: block;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .split-heading {
@@ -625,10 +627,15 @@ p:last-child {
   align-items: start;
 }
 
-.section h2 {
-  font-size: clamp(2rem, 4.2vw, 3.5rem);
+.section h2,
+.engagement h2,
+.faq-head h2 {
+  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
   letter-spacing: -0.045em;
-  max-width: 16ch;
+  max-width: min(22ch, 100%);
+  font-weight: 800;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
 .intro-copy {
@@ -636,7 +643,7 @@ p:last-child {
 }
 
 .intro-copy p {
-  font-size: clamp(1.05rem, 1.4vw, 1.15rem);
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
   line-height: 1.6;
   color: var(--muted2);
   margin-bottom: 1.1em;
@@ -664,9 +671,9 @@ p:last-child {
 }
 
 .section-head > p {
-  max-width: 280px;
+  max-width: 300px;
   color: var(--muted2);
-  font-size: 15px;
+  font-size: 16.5px;
   line-height: 1.55;
   margin: 0;
   padding-bottom: 6px;
@@ -680,8 +687,8 @@ p:last-child {
 }
 
 .service-card {
-  min-height: 300px;
-  padding: 28px;
+  min-height: 320px;
+  padding: 32px;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   position: relative;
@@ -712,7 +719,7 @@ p:last-child {
   justify-content: space-between;
   align-items: center;
   color: var(--azure);
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 700;
 }
@@ -722,15 +729,16 @@ p:last-child {
 }
 
 .service-card h3 {
-  font-size: 1.35rem;
+  font-size: 1.55rem;
+  font-weight: 750;
   line-height: 1.2;
-  margin: 48px 0 12px;
+  margin: 48px 0 14px;
   letter-spacing: -0.03em;
 }
 
 .service-card p {
   color: var(--muted2);
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.55;
   margin: 0;
   padding-bottom: 48px;
@@ -767,11 +775,6 @@ p:last-child {
 .service-icon-lg {
   margin-bottom: 20px;
   color: var(--azure);
-}
-
-.detail-copy > .service-icon {
-  color: var(--azure);
-  margin-bottom: 20px;
 }
 
 .icon {
@@ -815,7 +818,7 @@ p:last-child {
 }
 
 .process-step > span {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 11px;
   font-weight: 600;
   color: var(--lime);
@@ -940,7 +943,7 @@ p:last-child {
   border-radius: 50%;
   background: var(--lime);
   color: var(--navy);
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1102,7 +1105,7 @@ p:last-child {
 }
 
 .phone-screen small {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   letter-spacing: 0.14em;
   font-weight: 700;
   margin-top: 16px;
@@ -1110,7 +1113,7 @@ p:last-child {
 }
 
 .phone-screen strong {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.4rem;
   font-weight: 600;
   font-style: italic;
@@ -1132,11 +1135,11 @@ p:last-child {
   letter-spacing: 0.14em;
   display: block;
   font-weight: 700;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
 }
 
 .week-card b {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 17px;
   letter-spacing: -0.02em;
 }
@@ -1191,7 +1194,7 @@ p:last-child {
 }
 
 .tag {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 10px;
   letter-spacing: 0.1em;
   font-weight: 700;
@@ -1214,7 +1217,7 @@ p:last-child {
 }
 
 .momions-copy .lead {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(1.15rem, 2vw, 1.35rem);
   line-height: 1.4;
   font-weight: 600;
@@ -1270,7 +1273,7 @@ p:last-child {
 }
 
 .audience-card > span {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 11px;
   font-weight: 700;
   color: var(--azure);
@@ -1278,13 +1281,14 @@ p:last-child {
 }
 
 .audience-card h3 {
-  font-size: 1.15rem;
-  margin: 40px 0 10px;
+  font-size: clamp(1.25rem, 1.8vw, 1.45rem);
+  font-weight: 750;
+  margin: 40px 0 12px;
   letter-spacing: -0.03em;
 }
 
 .audience-card p {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted2);
   line-height: 1.55;
   margin: 0;
@@ -1316,7 +1320,7 @@ p:last-child {
 }
 
 .why-item > b {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 11px;
   font-weight: 700;
   color: var(--azure);
@@ -1325,14 +1329,15 @@ p:last-child {
 }
 
 .why-item h3 {
-  font-size: 1.1rem;
-  margin: 0 0 6px;
+  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+  font-weight: 750;
+  margin: 0 0 8px;
   letter-spacing: -0.025em;
 }
 
 .why-item p {
   color: #53617b;
-  font-size: 14px;
+  font-size: 16px;
   margin: 0;
   line-height: 1.55;
 }
@@ -1357,10 +1362,12 @@ p:last-child {
 }
 
 .cta-inner h2 {
-  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  font-size: clamp(2.6rem, 5.8vw, 4.75rem);
   letter-spacing: -0.05em;
   margin: 24px auto;
-  max-width: 14ch;
+  max-width: min(18ch, 100%);
+  font-weight: 800;
+  text-wrap: balance;
 }
 
 .cta-inner h2 em {
@@ -1417,7 +1424,7 @@ footer {
 .footer-brand .footer-tagline {
   margin-top: 8px;
   max-width: 340px;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(1.15rem, 1.6vw, 1.35rem);
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -1434,7 +1441,7 @@ footer {
 }
 
 .footer-grid h4 {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -1510,105 +1517,208 @@ footer {
 }
 
 .page-hero h1 {
-  max-width: 16ch;
+  max-width: min(24ch, 100%);
 }
 
 .page-hero > .wrap > p,
 .page-hero p {
   max-width: 38rem;
   color: #b9c3d4;
-  font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+  font-size: clamp(1.125rem, 1.6vw, 1.28rem);
   margin-bottom: 28px;
   line-height: 1.6;
 }
 
-/* Services detail */
-.service-detail-section {
+/* Services archive */
+.services-archive-section {
   background: white;
-  padding-top: 0;
 }
 
-.service-detail-section .section,
-.service-detail-list {
-  padding-top: 0;
+.services-archive-section .section-head h2 em {
+  color: var(--azure);
 }
 
-.service-detail {
+.services-archive-grid {
   display: grid;
-  grid-template-columns: 64px 1fr 0.75fr;
-  gap: clamp(24px, 4vw, 40px);
-  padding: clamp(48px, 6vw, 64px) 0;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 24px;
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.service-detail:first-child {
-  border-top: 0;
-}
-
-.detail-number {
-  font-family: "Geist", "Inter", sans-serif;
-  font-size: 12px;
-  color: var(--azure);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding-top: 6px;
-}
-
-.detail-copy h2 {
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  max-width: none;
-  margin-bottom: 12px;
-}
-
-.detail-copy h3 {
-  font-family: "Geist", "Inter", sans-serif;
-  font-size: 1.1rem;
-  color: var(--azure);
-  font-weight: 500;
-  font-style: italic;
-  letter-spacing: -0.02em;
-  margin-bottom: 12px;
-}
-
-.detail-copy p {
-  color: var(--muted2);
-  margin: 0;
-  max-width: 36rem;
-}
-
-.detail-copy .text-link {
-  margin-top: 16px;
-}
-
-.service-detail ul {
-  list-style: none;
-  padding: 8px 0 0;
-  margin: 0;
-}
-
-.service-detail li {
+.services-archive-card {
   display: flex;
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+  flex-direction: column;
+  min-height: 100%;
+  padding: clamp(28px, 3.5vw, 36px);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: inherit;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.services-archive-card:hover,
+.services-archive-card:focus-visible {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+  transform: translateY(-4px);
+  outline: none;
+}
+
+.services-archive-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+}
+
+.services-archive-num {
+  font-family: var(--font-heading);
   font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  color: var(--azure);
+}
+
+.services-archive-card:hover .services-archive-num,
+.services-archive-card:focus-visible .services-archive-num {
+  color: var(--lime);
+}
+
+.services-archive-card .service-icon {
+  color: var(--azure);
+}
+
+.services-archive-card:hover .service-icon,
+.services-archive-card:focus-visible .service-icon {
+  color: var(--lime);
+}
+
+.services-archive-card h2 {
+  font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  max-width: none;
+  margin: 0 0 10px;
+  line-height: 1.15;
+}
+
+.services-archive-detail {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--azure);
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  line-height: 1.35;
+}
+
+.services-archive-card:hover .services-archive-detail,
+.services-archive-card:focus-visible .services-archive-detail {
+  color: var(--lime);
+}
+
+.services-archive-summary {
+  color: var(--muted2);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  margin: 0 0 24px;
+  max-width: 34rem;
+}
+
+.services-archive-card:hover .services-archive-summary,
+.services-archive-card:focus-visible .services-archive-summary {
+  color: #a8b4c8;
+}
+
+.services-archive-bullets {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.services-archive-bullets li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15.5px;
+  font-weight: 550;
+  line-height: 1.4;
   color: var(--ink);
 }
 
-.service-detail li:last-child {
-  border-bottom: 0;
+.services-archive-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--azure);
+}
+
+.services-archive-card:hover .services-archive-bullets li,
+.services-archive-card:focus-visible .services-archive-bullets li {
+  color: #d7deea;
+}
+
+.services-archive-card:hover .services-archive-bullets li::before,
+.services-archive-card:focus-visible .services-archive-bullets li::before {
+  background: var(--lime);
+}
+
+.services-archive-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0 20px;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.services-archive-cta span {
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.services-archive-card:hover .services-archive-cta,
+.services-archive-card:focus-visible .services-archive-cta {
+  background: var(--lime);
+  color: var(--navy);
 }
 
 /* Engagement */
 .engagement {
-  padding: clamp(72px, 9vw, 100px) 0;
+  padding: clamp(80px, 10vw, 120px) 0;
   background: var(--lime);
 }
 
+.engagement .section-no {
+  color: #3f5f0f;
+}
+
 .engagement h2 {
-  max-width: 18ch;
+  max-width: min(24ch, 100%);
+  margin-bottom: 0;
 }
 
 .engagement h2 em {
@@ -1618,12 +1728,12 @@ footer {
 .engagement-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin-top: clamp(40px, 5vw, 52px);
+  margin-top: clamp(48px, 6vw, 72px);
   gap: 0;
 }
 
 .engagement-grid > div {
-  padding: 24px 20px 8px 24px;
+  padding: 28px 24px 12px 28px;
   border-left: 1px solid #8bab32;
 }
 
@@ -1633,25 +1743,27 @@ footer {
 }
 
 .engagement-grid span {
-  font-family: "Geist", "Inter", sans-serif;
-  font-size: 11px;
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 750;
   color: #587315;
   letter-spacing: 0.06em;
 }
 
 .engagement-grid h3 {
-  font-size: 1.15rem;
-  margin: 32px 0 10px;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.45rem, 2vw, 1.75rem);
+  font-weight: 800;
+  margin: 36px 0 14px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .engagement-grid p {
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.55;
   margin: 0;
   color: var(--ink);
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 /* Contact */
@@ -1670,8 +1782,9 @@ footer {
 .contact-grid aside h2 {
   font-size: clamp(1.65rem, 2.5vw, 2.15rem);
   line-height: 1.15;
-  max-width: 14ch;
+  max-width: min(20ch, 100%);
   margin-bottom: 16px;
+  text-wrap: balance;
 }
 
 .contact-grid aside > p {
@@ -1721,7 +1834,7 @@ footer {
 }
 
 .form-card label {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -1760,7 +1873,7 @@ footer {
   gap: 10px;
   align-items: flex-start;
   font-weight: 400;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   color: var(--muted2);
   line-height: 1.4;
@@ -1836,7 +1949,7 @@ footer {
     opacity: 1;
     padding: 16px 4px;
     font-size: 1.25rem;
-    font-family: "Geist", "Inter", sans-serif;
+    font-family: var(--font-heading);
     font-weight: 600;
     letter-spacing: -0.02em;
     border-bottom: 1px solid rgb(255 255 255 / 0.08);
@@ -1902,8 +2015,18 @@ footer {
     max-width: 36rem;
   }
 
-  .hero h1 {
-    max-width: 12ch;
+  .hero h1,
+  .page-hero h1 {
+    max-width: min(18ch, 100%);
+  }
+
+  .section h2,
+  .faq-head h2 {
+    max-width: min(20ch, 100%);
+  }
+
+  .engagement h2 {
+    max-width: min(24ch, 100%);
   }
 
   .split-heading,
@@ -1990,12 +2113,12 @@ footer {
     border-top: 0;
   }
 
-  .service-detail {
-    grid-template-columns: 48px 1fr;
+  .services-archive-grid {
+    gap: 16px;
   }
 
-  .service-detail ul {
-    grid-column: 2;
+  .services-archive-card {
+    padding: 28px 24px;
   }
 
   .footer-grid {
@@ -2047,8 +2170,31 @@ footer {
   }
 
   .section h2,
+  .engagement h2,
+  .faq-head h2,
   .cta-inner h2 {
-    font-size: clamp(1.85rem, 8vw, 2.35rem);
+    font-size: clamp(2.15rem, 9vw, 2.75rem);
+    max-width: 100%;
+  }
+
+  .hero h1,
+  .page-hero h1,
+  .fs-hero h1,
+  .cta-inner h2,
+  .sprint-cta h2 {
+    max-width: 100%;
+  }
+
+  /* Let headings reflow naturally on small screens instead of orphaning words */
+  .hero h1 br,
+  .page-hero h1 br,
+  .section h2 br,
+  .engagement h2 br,
+  .faq-head h2 br,
+  .cta-inner h2 br,
+  .fs-hero h1 br,
+  .sprint-cta h2 br {
+    display: none;
   }
 
   .service-grid,
@@ -2110,19 +2256,16 @@ footer {
     gap: 8px;
   }
 
-  .service-detail {
+  .services-archive-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 40px 0;
   }
 
-  .detail-number {
-    padding-top: 0;
+  .services-archive-card {
+    padding: 26px 22px;
   }
 
-  .service-detail ul {
-    grid-column: 1;
-    padding-top: 8px;
+  .services-archive-cta {
+    width: 100%;
   }
 
   .engagement-grid > div {
@@ -2135,7 +2278,12 @@ footer {
   }
 
   .engagement-grid h3 {
-    margin-top: 20px;
+    margin-top: 22px;
+    font-size: 1.4rem;
+  }
+
+  .engagement-grid p {
+    font-size: 16px;
   }
 
   .field-row {
@@ -2197,7 +2345,7 @@ footer {
   border-radius: 30px;
   padding: 8px 15px;
   cursor: pointer;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 13px;
   font-weight: 600;
   color: var(--ink);
@@ -2254,7 +2402,7 @@ footer {
 
 .portfolio-art small {
   letter-spacing: 0.15em;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 10px;
   font-weight: 700;
   position: relative;
@@ -2323,7 +2471,8 @@ footer {
 }
 
 .portfolio-philosophy h2 {
-  max-width: 12ch;
+  max-width: min(18ch, 100%);
+  text-wrap: balance;
 }
 
 .portfolio-philosophy h2 em {
@@ -2343,14 +2492,14 @@ footer {
 }
 
 .criteria b {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 11px;
   color: var(--lime);
   letter-spacing: 0.06em;
 }
 
 .criteria span {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(1.05rem, 2vw, 1.3rem);
   letter-spacing: -0.02em;
 }
@@ -2399,7 +2548,8 @@ footer {
 .featured-post h2 {
   font-size: clamp(1.85rem, 3.5vw, 2.75rem);
   margin: 24px 0 15px;
-  max-width: 14ch;
+  max-width: min(20ch, 100%);
+  text-wrap: balance;
 }
 
 .featured-post p {
@@ -2417,7 +2567,7 @@ footer {
   justify-content: center;
   flex-wrap: wrap;
   gap: 18px;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -2454,7 +2604,7 @@ footer {
   padding: 20px;
   background: var(--azure);
   color: white;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 42px;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -2712,9 +2862,9 @@ a.post-card {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: "Geist", "Inter", sans-serif;
-  font-size: 11px;
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 750;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--azure);
@@ -2729,11 +2879,9 @@ a.post-card {
 }
 
 .faq-head h2 {
-  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
   color: var(--ink);
   margin: 18px auto 16px;
-  max-width: 18ch;
-  text-wrap: balance;
+  max-width: min(20ch, 100%);
 }
 
 .faq-section h2 em {
@@ -2742,7 +2890,7 @@ a.post-card {
 
 .faq-head p {
   color: var(--muted2);
-  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
   line-height: 1.6;
   max-width: 560px;
   margin: 0 auto;
@@ -2757,7 +2905,7 @@ a.post-card {
   align-items: center;
   gap: 14px;
   margin-bottom: 18px;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -2819,7 +2967,7 @@ a.post-card {
   background: none;
   text-align: left;
   cursor: pointer;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(1rem, 1.4vw, 1.08rem);
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -2934,7 +3082,7 @@ a.post-card {
 .faq-cta-eyebrow {
   display: inline-block;
   margin-bottom: 10px;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -3011,7 +3159,7 @@ a.post-card {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -3029,7 +3177,8 @@ a.post-card {
   font-size: clamp(2.4rem, 5.5vw, 4.4rem);
   letter-spacing: -0.05em;
   margin: 18px 0;
-  max-width: 13ch;
+  max-width: min(18ch, 100%);
+  text-wrap: balance;
 }
 
 .sprint-cta h2 em {
@@ -3068,7 +3217,7 @@ a.post-card {
 }
 
 .sprint-cta-label {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -3081,7 +3230,7 @@ a.post-card {
   align-items: baseline;
   gap: 8px;
   margin: 10px 0 4px;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
 }
 
 .sprint-cta-price span {
@@ -3408,9 +3557,9 @@ a.post-card {
 }
 
 .svc-stat-value {
-  font-family: "Geist", "Inter", sans-serif;
-  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+  font-weight: 750;
   letter-spacing: -0.04em;
   line-height: 1;
   margin: 0 0 8px;
@@ -3426,7 +3575,7 @@ a.post-card {
 
 .svc-stats dd {
   margin: 0;
-  font-size: 13px;
+  font-size: 14.5px;
   color: #9aa6b8;
   line-height: 1.4;
 }
@@ -3540,7 +3689,7 @@ a.post-card {
 }
 
 .svc-marquee-track span {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -3565,15 +3714,15 @@ a.post-card {
 .svc-what h2,
 .svc-process h2,
 .svc-proof h2 {
-  max-width: 16ch;
+  max-width: min(22ch, 100%);
 }
 
 .svc-page .cta-inner h2 {
-  max-width: 16ch;
+  max-width: min(20ch, 100%);
 }
 
 .svc-visual-svg text {
-  font-family: "Inter", ui-sans-serif, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .svc-gap h2 em,
@@ -3615,10 +3764,10 @@ a.post-card {
 }
 
 .svc-tagline {
-  font-family: "Geist", "Inter", sans-serif;
-  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.02em;
   margin: 12px 0 16px;
   max-width: 28rem;
@@ -3639,10 +3788,10 @@ a.post-card {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 18px 0;
+  padding: 20px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 1.02rem;
-  font-weight: 500;
+  font-size: 1.125rem;
+  font-weight: 550;
 }
 
 .svc-checklist li:first-child {
@@ -3697,7 +3846,7 @@ a.post-card {
 
 .svc-process-num {
   display: block;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-style: italic;
   font-size: 2.6rem;
   font-weight: 500;
@@ -3708,14 +3857,15 @@ a.post-card {
 }
 
 .svc-process-card h3 {
-  font-size: 1.2rem;
-  margin-bottom: 10px;
+  font-size: 1.35rem;
+  font-weight: 750;
+  margin-bottom: 12px;
 }
 
 .svc-process-card p {
   color: #aab5c7;
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   line-height: 1.65;
 }
 
@@ -3844,7 +3994,7 @@ a.post-card {
   margin-top: auto;
   padding-top: 18px;
   border-top: 1px dashed rgb(255 255 255 / 0.16);
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 600;
   color: var(--lime);
@@ -3908,7 +4058,8 @@ a.post-card {
 }
 
 .fs-hero h1 {
-  max-width: 12ch;
+  max-width: min(16ch, 100%);
+  text-wrap: balance;
 }
 
 .fs-kicker {
@@ -3926,7 +4077,7 @@ a.post-card {
 }
 
 .fs-price-label {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -3939,7 +4090,7 @@ a.post-card {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
 }
 
 .fs-price-main span {
@@ -4045,7 +4196,7 @@ a.post-card {
 
 .fs-quote-mark {
   display: block;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 3.5rem;
   line-height: 0.8;
   color: var(--lime);
@@ -4054,7 +4205,7 @@ a.post-card {
 
 .fs-quote blockquote {
   margin: 0 0 18px;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.15rem;
   font-style: italic;
   font-weight: 500;
@@ -4121,7 +4272,7 @@ a.post-card {
 
 .fs-deliverable-no {
   display: block;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 2.2rem;
   font-style: italic;
   font-weight: 500;
@@ -4186,7 +4337,7 @@ a.post-card {
 
 .fs-day {
   display: block;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 2rem;
   font-style: italic;
   font-weight: 500;
@@ -4238,7 +4389,7 @@ a.post-card {
   gap: 14px;
   padding: 28px 24px;
   background: #fff;
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.45;
@@ -4304,7 +4455,7 @@ a.post-card {
   border-radius: 50%;
   background: var(--navy);
   color: var(--lime);
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-weight: 700;
 }
 
@@ -4479,7 +4630,7 @@ a.post-card {
 }
 
 .fs-form label:not(.fs-pay-option):not(.fs-terms-check) {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 13px;
   font-weight: 600;
 }
@@ -4513,7 +4664,7 @@ a.post-card {
 }
 
 .fs-pay legend {
-  font-family: "Geist", "Inter", sans-serif;
+  font-family: var(--font-heading);
   font-size: 13px;
   font-weight: 600;
   margin-bottom: 6px;

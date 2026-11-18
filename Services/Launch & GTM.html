@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch &amp; Go-to-Market | Mcube Venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     RESET & TOKENS
+     ============================================================ */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0A1628;
+    --navy-2: #050D1F;
+    --cream: #FBFAF7;
+    --cream-2: #F5F1EA;
+    --white: #FFFFFF;
+    --blue: #1E5CFF;
+    --blue-dark: #1847CC;
+    --blue-soft: #EEF2FF;
+    --lime: #D4F542;
+    --lime-dark: #B8D92E;
+    --coral: #FF5A3C;
+    --gold: #C89B3C;
+    --text: #0A1628;
+    --text-soft: #4A5568;
+    --text-muted: #718096;
+    --border: rgba(10,22,40,0.08);
+    --border-strong: rgba(10,22,40,0.14);
+    --border-dark: rgba(255,255,255,0.08);
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  img { max-width: 100%; display: block; }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ============================================================
+     HEADER
+     ============================================================ */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: rgba(251,250,247,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--navy);
+    border-radius: 8px;
+    display: grid; place-items: center;
+    color: var(--lime);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    font-weight: 400;
+  }
+  .main-nav ul {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    align-items: center;
+  }
+  .main-nav a {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text);
+    transition: color 0.2s;
+    position: relative;
+  }
+  .main-nav a:hover { color: var(--blue); }
+  .main-nav a.active { color: var(--blue); font-weight: 700; }
+  .main-nav a.active::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    bottom: -6px;
+    height: 2px;
+    background: var(--blue);
+    border-radius: 2px;
+  }
+  .header-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  .header-cta:hover {
+    background: var(--blue);
+    transform: translateY(-1px);
+  }
+  .menu-toggle {
+    display: none;
+    width: 40px; height: 40px;
+    background: var(--navy);
+    border-radius: 8px;
+    place-items: center;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 18px; height: 2px;
+    background: var(--lime);
+    margin: 4px auto;
+  }
+
+  /* ============================================================
+     HERO — SINGLE SPOTLIGHT
+     ============================================================ */
+  .hero {
+    position: relative;
+    background: var(--navy);
+    color: #fff;
+    padding: 100px 0 120px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -150px;
+    width: 900px; height: 900px;
+    background: radial-gradient(circle, rgba(30,92,255,0.28) 0%, transparent 60%);
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -300px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,245,66,0.08) 0%, transparent 65%);
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow-num {
+    font-family: var(--font-mono);
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+  }
+  .hero-eyebrow-sep {
+    width: 24px;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+  }
+  .hero h1 {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: clamp(2.8rem, 5.6vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    color: #fff;
+    margin-bottom: 32px;
+  }
+  .hero h1 em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--lime);
+    letter-spacing: -0.02em;
+  }
+  .hero-lede {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 32px;
+    border-radius: 50px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+  }
+  .btn-lime {
+    background: var(--lime);
+    color: var(--navy);
+  }
+  .btn-lime:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(212,245,66,0.3);
+  }
+  .btn-ghost-w {
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.2);
+  }
+  .btn-ghost-w:hover {
+    border-color: #fff;
+    background: rgba(255,255,255,0.06);
+  }
+  .btn svg { transition: transform 0.25s; }
+  .btn:hover svg { transform: translateX(4px); }
+
+  /* Hero stats */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    max-width: 520px;
+  }
+  .hero-stat {
+    padding-right: 24px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-stat:last-child { border-right: none; padding-right: 0; padding-left: 24px; }
+  .hero-stat:nth-child(2) { padding-left: 24px; }
+  .hero-stat:first-child { padding-left: 0; }
+  .hero-stat-value {
+    font-weight: 800;
+    font-size: 1.9rem;
+    line-height: 1;
+    color: #fff;
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+  }
+  .hero-stat-value span {
+    color: var(--lime);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.4rem;
+    letter-spacing: 0;
+  }
+  .hero-stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  /* ============================================================
+     HERO VISUAL — LAUNCH FUNNEL
+     ============================================================ */
+  .hero-visual {
+    position: relative;
+    height: 560px;
+  }
+  .hero-funnel {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  .float-card {
+    position: absolute;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(212,245,66,0.18);
+    border-radius: 14px;
+    padding: 14px 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    z-index: 3;
+  }
+  .float-card-label {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .float-card-label::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--lime);
+  }
+  .float-card-value {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+  .float-card-value.up { color: var(--lime); }
+  .float-card-sub {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+  .float-card.c1 {
+    top: 20px; left: 0;
+    animation: floatY 7s ease-in-out infinite;
+  }
+  .float-card.c2 {
+    top: 140px; right: 0;
+    animation: floatY 6s ease-in-out infinite;
+    animation-delay: -2s;
+  }
+  .float-card.c3 {
+    bottom: 60px; left: 20px;
+    animation: floatY 8s ease-in-out infinite;
+    animation-delay: -4s;
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* ============================================================
+     MARQUEE
+     ============================================================ */
+  .marquee {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 20px 0;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: scroll 40s linear infinite;
+  }
+  .marquee-track span {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 40px;
+    position: relative;
+  }
+  .marquee-track span::after {
+    content: '✦';
+    margin-left: 40px;
+    color: var(--blue);
+  }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ============================================================
+     SECTION BASE
+     ============================================================ */
+  section { padding: 120px 0; }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .section-label-num { color: var(--blue); }
+  .section-label-text { color: var(--text-muted); }
+  .section-h {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--navy);
+  }
+  .section-h em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--blue);
+    letter-spacing: -0.02em;
+  }
+
+  /* ============================================================
+     SECTION 01: THE GAP
+     ============================================================ */
+  .gap-section { background: var(--cream); }
+  .gap-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .gap-right p {
+    font-size: 1.15rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .gap-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--navy);
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 4px;
+    transition: gap 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .gap-link:hover {
+    gap: 14px;
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+
+  /* ============================================================
+     SECTION 02: WHAT WE DO — SPLIT WITH CHECKLIST
+     ============================================================ */
+  .what-section { background: var(--white); }
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 100px;
+    align-items: start;
+  }
+  .what-left {
+    position: sticky;
+    top: 120px;
+  }
+
+  /* Big editorial icon */
+  .what-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    margin-bottom: 32px;
+  }
+
+  /* Number + title block */
+  .what-number {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .what-number::after {
+    content: '';
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+    background: var(--blue);
+    opacity: 0.4;
+  }
+
+  .what-title {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+
+  .what-tagline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--blue);
+    line-height: 1.35;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  .what-desc {
+    font-size: 1.1rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+    max-width: 460px;
+  }
+
+  /* Checklist column */
+  .what-checklist {
+    display: flex;
+    flex-direction: column;
+  }
+  .checklist-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.05rem;
+    color: var(--navy);
+    font-weight: 500;
+    line-height: 1.5;
+    transition: padding-left 0.25s, color 0.25s;
+  }
+  .checklist-item:first-child {
+    border-top: 1px solid var(--border);
+  }
+  .checklist-item:hover {
+    padding-left: 8px;
+    color: var(--blue);
+  }
+  .checklist-check {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+  }
+
+  /* ============================================================
+     SECTION 03: PROCESS
+     ============================================================ */
+  .process-section {
+    background: var(--navy);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .process-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212,245,66,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,245,66,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(circle at 70% 50%, black 20%, transparent 70%);
+    pointer-events: none;
+  }
+  .process-section .section-label-num { color: var(--lime); }
+  .process-section .section-label-text { color: rgba(255,255,255,0.4); }
+  .process-section .section-h { color: #fff; }
+  .process-section .section-h em { color: var(--lime); }
+
+  .process-head {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 72px;
+    position: relative;
+    z-index: 2;
+  }
+  .process-head p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .process-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 40px 32px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .process-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--lime), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .process-card:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(212,245,66,0.2);
+    transform: translateY(-4px);
+  }
+  .process-card:hover::before { opacity: 1; }
+  .process-num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 3.2rem;
+    line-height: 1;
+    color: var(--lime);
+    margin-bottom: 32px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .process-card h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .process-card p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.65;
+  }
+  .process-timeline {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+  .process-timeline-text {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+  }
+  .process-timeline-text strong {
+    color: #fff;
+    font-weight: 700;
+  }
+  .process-timeline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212,245,66,0.1);
+    border: 1px solid rgba(212,245,66,0.25);
+    color: var(--lime);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 50px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ============================================================
+     SECTION 04: PROOF
+     ============================================================ */
+  .proof-section { background: var(--cream); }
+  .proof-head {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+  .proof-head p {
+    font-size: 1.1rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+  }
+  .proof-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+  }
+  .proof-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px 44px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .proof-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(10,22,40,0.08);
+  }
+  .proof-card.featured {
+    background: var(--navy);
+    color: #fff;
+    border-color: transparent;
+  }
+  .proof-card.featured::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, rgba(212,245,66,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .proof-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 50px;
+    margin-bottom: 28px;
+    width: fit-content;
+    position: relative;
+    z-index: 2;
+  }
+  .proof-badge.lime {
+    background: rgba(212,245,66,0.15);
+    color: var(--lime);
+    border: 1px solid rgba(212,245,66,0.3);
+  }
+  .proof-card h3 {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .proof-card.featured h3 { color: #fff; }
+  .proof-card h3 em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .proof-card.featured h3 em { color: var(--lime); }
+  .proof-card p {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-soft);
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 2;
+  }
+  .proof-card.featured p { color: rgba(255,255,255,0.65); }
+  .proof-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 2;
+  }
+  .proof-tag {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 50px;
+  }
+  .proof-card.featured .proof-tag {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .proof-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px dashed rgba(255,255,255,0.15);
+    position: relative;
+    z-index: 2;
+    transition: gap 0.2s;
+    color: var(--lime);
+  }
+  .proof-cta:hover { gap: 14px; }
+  .proof-stat {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+  }
+  .proof-stat-value {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: 3.2rem;
+    letter-spacing: -0.04em;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .proof-stat-value span {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--blue);
+    font-size: 2.2rem;
+    letter-spacing: 0;
+  }
+  .proof-stat-label {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    max-width: 220px;
+  }
+  .proof-stat.dark {
+    background: var(--navy);
+    border-color: transparent;
+    color: #fff;
+  }
+  .proof-stat.dark .proof-stat-value { color: #fff; }
+  .proof-stat.dark .proof-stat-value span { color: var(--lime); }
+  .proof-stat.dark .proof-stat-label { color: rgba(255,255,255,0.55); }
+
+  /* ============================================================
+     FINAL CTA
+     ============================================================ */
+  .final-cta {
+    background: var(--navy);
+    color: #fff;
+    padding: 140px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%; transform: translateX(-50%);
+    width: 900px; height: 900px;
+    background: radial-gradient(circle, rgba(30,92,255,0.22) 0%, transparent 60%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .final-cta-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .final-cta h2 {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  .final-cta h2 em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--lime);
+    letter-spacing: -0.02em;
+  }
+  .final-cta p {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    line-height: 1.65;
+  }
+  .final-cta-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  .site-footer {
+    background: var(--navy-2);
+    color: rgba(255,255,255,0.55);
+    padding: 80px 0 40px;
+    font-size: 0.92rem;
+    border-top: 1px solid var(--border-dark);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand .logo {
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  .footer-brand .logo-mark {
+    background: var(--lime);
+    color: var(--navy);
+  }
+  .footer-brand h4 {
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+    max-width: 300px;
+    line-height: 1.35;
+  }
+  .footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    max-width: 340px;
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--lime); }
+  .footer-col .featured-link {
+    color: var(--lime);
+    font-weight: 600;
+  }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 1024px) {
+    .container { padding: 0 32px; }
+    .header-inner { padding: 16px 32px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+    .hero-visual { height: 400px; }
+    .hero-stats { max-width: 100%; }
+    .gap-grid { grid-template-columns: 1fr; gap: 40px; }
+    .what-grid { grid-template-columns: 1fr; gap: 56px; }
+    .what-left { position: static; }
+    .process-head { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .proof-head { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    .proof-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 768px) {
+    .container { padding: 0 24px; }
+    .header-inner { padding: 14px 24px; }
+    section { padding: 80px 0; }
+    .hero { padding: 64px 0 80px; }
+    .final-cta { padding: 96px 0; }
+    .main-nav { display: none; }
+    .menu-toggle { display: grid; }
+    .process-grid { grid-template-columns: 1fr; }
+    .hero-stat-value { font-size: 1.5rem; }
+    .btn { width: 100%; justify-content: space-between; }
+    .hero-actions .btn { width: 100%; }
+    .final-cta-actions .btn { width: 100%; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .float-card.c1 { top: 10px; }
+    .float-card.c2 { top: 120px; }
+    .float-card.c3 { bottom: 40px; }
+    .what-title { font-size: 1.8rem; }
+    .what-tagline { font-size: 1.15rem; }
+  }
+  @media (max-width: 480px) {
+    .process-num { font-size: 2.6rem; }
+    .proof-stat-value { font-size: 2.6rem; }
+    .float-card { padding: 10px 14px; }
+    .float-card-value { font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">m</span>
+      <span>mcube</span>
+    </a>
+
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="venture-building.html">Venture Building</a></li>
+        <li><a href="#" class="active">Launch &amp; GTM</a></li>
+        <li><a href="#">Founder Sprint</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Insights</a></li>
+      </ul>
+    </nav>
+
+    <a href="#contact" class="header-cta">
+      Start a conversation
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+
+    <button class="menu-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- LEFT -->
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-num">02</span>
+          <span class="hero-eyebrow-sep"></span>
+          <span>Launch &amp; Go-to-Market</span>
+        </div>
+
+        <h1>
+          Launch is not a moment.<br>
+          It's a <em>system.</em>
+        </h1>
+
+        <p class="hero-lede">
+          Most Nepali startups launch quietly, wait for customers, and wonder why nothing happens. We build the audience, the offer, the message, and the channels that turn a launch into early traction.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-lime">
+            Plan your launch
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#process" class="btn btn-ghost-w">See how we work</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-value">90<span>d</span></div>
+            <div class="hero-stat-label">Launch roadmap we build with you</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">6<span>+</span></div>
+            <div class="hero-stat-label">Channels tested per engagement</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">3<span>/mo</span></div>
+            <div class="hero-stat-label">Launch sprints we take on</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Funnel visual -->
+      <div class="hero-visual">
+
+        <svg class="hero-funnel" viewBox="0 0 500 560" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="funnelTop" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#D4F542" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#D4F542" stop-opacity="0.4"/>
+            </linearGradient>
+            <linearGradient id="funnelMid" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1E5CFF" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#1E5CFF" stop-opacity="0.3"/>
+            </linearGradient>
+            <linearGradient id="funnelBot" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.15"/>
+            </linearGradient>
+            <radialGradient id="funnelGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#D4F542" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#D4F542" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Grid -->
+          <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+            <line x1="0" y1="100" x2="500" y2="100"/>
+            <line x1="0" y1="200" x2="500" y2="200"/>
+            <line x1="0" y1="300" x2="500" y2="300"/>
+            <line x1="0" y1="400" x2="500" y2="400"/>
+            <line x1="0" y1="500" x2="500" y2="500"/>
+          </g>
+
+          <!-- Top: Awareness bar -->
+          <rect x="60" y="120" width="380" height="70" rx="14" fill="url(#funnelTop)"/>
+          <g font-family="Inter, sans-serif" font-size="12" fill="#0A1628" font-weight="800">
+            <text x="80" y="150">AWARENESS</text>
+            <text x="80" y="168" font-size="10" fill="rgba(10,22,40,0.6)" font-weight="600">Reach · impressions · audience</text>
+          </g>
+          <text x="420" y="162" font-family="JetBrains Mono, monospace" font-size="14" fill="#0A1628" font-weight="700" text-anchor="end">100%</text>
+
+          <!-- Arrow connector -->
+          <path d="M 250 195 L 250 220" stroke="rgba(212,245,66,0.4)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 245 215 L 250 222 L 255 215" fill="none" stroke="rgba(212,245,66,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Mid: Consideration bar -->
+          <rect x="110" y="230" width="280" height="70" rx="14" fill="url(#funnelMid)"/>
+          <g font-family="Inter, sans-serif" font-size="12" fill="#fff" font-weight="800">
+            <text x="130" y="260">CONSIDERATION</text>
+            <text x="130" y="278" font-size="10" fill="rgba(255,255,255,0.7)" font-weight="600">Content · community · trust</text>
+          </g>
+          <text x="370" y="272" font-family="JetBrains Mono, monospace" font-size="14" fill="#fff" font-weight="700" text-anchor="end">45%</text>
+
+          <!-- Arrow connector -->
+          <path d="M 250 305 L 250 330" stroke="rgba(30,92,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 245 325 L 250 332 L 255 325" fill="none" stroke="rgba(30,92,255,0.7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Bottom: Conversion bar -->
+          <rect x="160" y="340" width="180" height="70" rx="14" fill="url(#funnelBot)"/>
+          <g font-family="Inter, sans-serif" font-size="12" fill="#fff" font-weight="800">
+            <text x="180" y="370">CONVERSION</text>
+            <text x="180" y="388" font-size="10" fill="rgba(255,255,255,0.6)" font-weight="600">First paid customers</text>
+          </g>
+          <text x="320" y="382" font-family="JetBrains Mono, monospace" font-size="14" fill="#D4F542" font-weight="700" text-anchor="end">12%</text>
+
+          <!-- Base line -->
+          <line x1="60" y1="440" x2="440" y2="440" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="4 4"/>
+
+          <!-- Growing indicator -->
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="rgba(212,245,66,0.6)" font-weight="600" letter-spacing="0.1em">
+            <text x="60" y="470">→ FIRST 100 CUSTOMERS</text>
+          </g>
+
+          <!-- Data dots -->
+          <g fill="#D4F542" opacity="0.5">
+            <circle cx="60" cy="490" r="2"/>
+            <circle cx="90" cy="490" r="2"/>
+            <circle cx="120" cy="490" r="2"/>
+            <circle cx="150" cy="490" r="2"/>
+            <circle cx="180" cy="490" r="2"/>
+          </g>
+        </svg>
+
+        <!-- Floating metric cards -->
+        <div class="float-card c1">
+          <div class="float-card-label">Channel test</div>
+          <div class="float-card-value up">Instagram → 340 leads</div>
+          <div class="float-card-sub">Week 3 of 12</div>
+        </div>
+
+        <div class="float-card c2">
+          <div class="float-card-label">Conversion rate</div>
+          <div class="float-card-value">8.4%</div>
+          <div class="float-card-sub">landing page → signup</div>
+        </div>
+
+        <div class="float-card c3">
+          <div class="float-card-label">CAC</div>
+          <div class="float-card-value up">Rs 312</div>
+          <div class="float-card-sub">down from Rs 890</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MARQUEE
+     ============================================================ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Opportunity Assessment</span>
+    <span>Customer Research</span>
+    <span>Channel Strategy</span>
+    <span>Positioning</span>
+    <span>Launch Roadmap</span>
+    <span>Execution Support</span>
+    <span>Opportunity Assessment</span>
+    <span>Customer Research</span>
+    <span>Channel Strategy</span>
+    <span>Positioning</span>
+    <span>Launch Roadmap</span>
+    <span>Execution Support</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 01: THE GAP
+     ============================================================ -->
+<section class="gap-section">
+  <div class="container">
+    <div class="gap-grid">
+      <div>
+        <div class="section-label">
+          <span class="section-label-num">01 /</span>
+          <span class="section-label-text">The Gap</span>
+        </div>
+        <h2 class="section-h">
+          Most launches die<br>
+          in <em>silence.</em>
+        </h2>
+      </div>
+
+      <div class="gap-right">
+        <p>
+          The product is built. The site is live. The team is ready. And then nothing happens. Not because the product is bad, but because no one knew it existed, and no one had a reason to care.
+        </p>
+        <p>
+          Launch is not a day. It is a system. We help founders build it.
+        </p>
+        <a href="#what" class="gap-link">
+          See what we do
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 02: WHAT WE DO — SPLIT WITH CHECKLIST
+     ============================================================ -->
+<section class="what-section" id="what">
+  <div class="container">
+    <div class="what-grid">
+
+      <!-- Left: Big editorial heading with icon -->
+      <div class="what-left">
+        <div class="what-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+            <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+            <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+            <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+          </svg>
+        </div>
+
+        <div class="what-number">
+          <span>02</span>
+        </div>
+
+        <h2 class="what-title">
+          Launch &amp; Go-to-Market
+        </h2>
+
+        <p class="what-tagline">
+          Enter the market with a plan.
+        </p>
+
+        <p class="what-desc">
+          Connect your audience, offer, message, and channels for early traction. We build the launch playbook and work alongside your team to execute it.
+        </p>
+      </div>
+
+      <!-- Right: Checklist -->
+      <div class="what-checklist">
+        <div class="checklist-label">What's included</div>
+
+        <div class="checklist-item">
+          <span class="checklist-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span>Opportunity assessment</span>
+        </div>
+
+        <div class="checklist-item">
+          <span class="checklist-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span>Customer and market research</span>
+        </div>
+
+        <div class="checklist-item">
+          <span class="checklist-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span>Strategy and roadmap</span>
+        </div>
+
+        <div class="checklist-item">
+          <span class="checklist-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span>Execution support</span>
+        </div>
+
+        <div class="checklist-item">
+          <span class="checklist-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <span>Measurement and learning</span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 03: PROCESS
+     ============================================================ -->
+<section class="process-section" id="process">
+  <div class="container">
+
+    <div class="process-head">
+      <div>
+        <div class="section-label">
+          <span class="section-label-num">03 /</span>
+          <span class="section-label-text">How We Work</span>
+        </div>
+        <h2 class="section-h">
+          From quiet launch<br>
+          to <em>real traction.</em>
+        </h2>
+      </div>
+      <p>
+        Every GTM engagement moves through the same three phases. The timeline varies. The intensity does not. We stay until the numbers move, or until we know why they will not.
+      </p>
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-card">
+        <div class="process-num">01</div>
+        <h3>Assess &amp; Position</h3>
+        <p>We study the market, the customer, the competitors, and the offer. Then we define the sharpest possible position: who you are for, what you promise, and why you are different.</p>
+      </div>
+
+      <div class="process-card">
+        <div class="process-num">02</div>
+        <h3>Build &amp; Test</h3>
+        <p>We select the channels that fit your customer, build the assets needed (content, landing pages, scripts), and start small experiments. Every test has a clear hypothesis and a measurable outcome.</p>
+      </div>
+
+      <div class="process-card">
+        <div class="process-num">03</div>
+        <h3>Scale &amp; Optimize</h3>
+        <p>Once channels prove themselves, we double down. We refine the messaging, optimize the funnel, and build the repeatable system that turns one launch into an engine that keeps producing customers.</p>
+      </div>
+
+    </div>
+
+    <div class="process-timeline">
+      <div class="process-timeline-text">
+        <strong>Typical engagement:</strong> 8 to 12 weeks, working alongside your team. We do not disappear after a strategy deck.
+      </div>
+      <div class="process-timeline-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Execution, not just advice
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 04: PROOF
+     ============================================================ -->
+<section class="proof-section">
+  <div class="container">
+
+    <div class="proof-head">
+      <div>
+        <div class="section-label">
+          <span class="section-label-num">04 /</span>
+          <span class="section-label-text">Proof</span>
+        </div>
+        <h2 class="section-h">
+          Launches we've <em>shipped.</em>
+        </h2>
+      </div>
+      <p>
+        Every launch below started with a quiet product and an unclear audience. Here is how they found their first real customers.
+      </p>
+    </div>
+
+    <div class="proof-grid">
+
+      <div class="proof-card featured">
+        <div class="proof-badge lime">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+          Featured Launch
+        </div>
+        <h3>
+          Momions: From quiet build<br>
+          to <em>mother-led growth.</em>
+        </h3>
+        <p>
+          A maternal health-tech platform launching in Nepal. We built the positioning around trust and care, tested channels with new mothers in Kathmandu, and shaped a launch roadmap that prioritizes the earliest, most loyal users.
+        </p>
+        <div class="proof-tags">
+          <span class="proof-tag">Healthtech</span>
+          <span class="proof-tag">Consumer</span>
+          <span class="proof-tag">Launch Roadmap</span>
+          <span class="proof-tag">Launching soon</span>
+        </div>
+        <a href="#" class="proof-cta">
+          Read the launch story
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+
+        <div class="proof-stat">
+          <div class="proof-stat-value">3<span>+</span></div>
+          <div class="proof-stat-label">Launches supported since 2024</div>
+        </div>
+
+        <div class="proof-stat dark">
+          <div class="proof-stat-value">6<span>+</span></div>
+          <div class="proof-stat-label">Channels tested per engagement</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     FINAL CTA
+     ============================================================ -->
+<section class="final-cta" id="contact">
+  <div class="container">
+    <div class="final-cta-inner">
+      <h2>
+        Ready to launch<br>
+        <em>properly?</em>
+      </h2>
+      <p>
+        Tell us what you are launching, who you are launching it for, and what is standing in the way. We will tell you honestly if we can help.
+      </p>
+      <div class="final-cta-actions">
+        <a href="#" class="btn btn-lime">
+          Start a launch conversation
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#" class="btn btn-ghost-w">Explore the Founder Sprint</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-mark">m</span>
+          <span>mcube</span>
+        </div>
+        <h4>Building Nepal's Next Generation of Founders</h4>
+        <p>
+          A Nepal-based venture studio and investment firm partnering with bold founders from idea to scale.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Portfolio</a></li>
+          <li><a href="#">Insights</a></li>
+          <li><a href="#" class="featured-link">Founder Sprint</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Venture Building</a></li>
+          <li><a href="#" class="featured-link">Launch &amp; GTM</a></li>
+          <li><a href="#">Venture Deals</a></li>
+          <li><a href="#">Market Entry</a></li>
+          <li><a href="#">Investment Strategy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Start a conversation</a></li>
+          <li><a href="mailto:hello@mcubeventure.com">hello@mcubeventure.com</a></li>
+          <li><a href="#">Kathmandu, Nepal</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Mcube Venture. All rights reserved.</span>
+      <span>Venture Studio &amp; Investment Firm · Kathmandu, Nepal</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelector('.menu-toggle')?.addEventListener('click', () => {
+    document.querySelector('.main-nav').classList.toggle('open');
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.checklist-item, .process-card, .proof-card, .proof-stat').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>

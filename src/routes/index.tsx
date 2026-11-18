@@ -130,11 +130,13 @@ function Index() {
               <Link to={s.href} key={s.name} className="service-card">
                 <div className="service-top">
                   <span>0{i + 1}</span>
-                  <ServiceIcon id={s.icon} size={20} />
+                  <ServiceIcon id={s.icon} size={22} />
                 </div>
                 <h3>{s.name}</h3>
                 <p>{s.summary}</p>
-                <span className="card-arrow">→</span>
+                <span className="card-arrow" aria-hidden="true">
+                  →
+                </span>
               </Link>
             ))}
           </div>

@@ -42,33 +42,46 @@ function ServicesPage() {
         </div>
       </section>
 
-      <section className="section service-detail-section">
-        <div className="wrap service-detail-list">
-          {services.map((s, i) => (
-            <article className="service-detail" key={s.name}>
-              <div className="detail-number">0{i + 1}</div>
-              <div className="detail-copy">
-                <ServiceIcon id={s.icon} className="service-icon service-icon-lg" size={28} />
+      <section className="section services-archive-section">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <span className="section-no">01 / CAPABILITIES</span>
+              <h2>
+                Choose the work
+                <br />
+                <em>you need now.</em>
+              </h2>
+            </div>
+            <p>Six focused engagements. Pick one and go deeper.</p>
+          </div>
+
+          <div className="services-archive-grid">
+            {services.map((s, i) => (
+              <Link to={s.href} key={s.name} className="services-archive-card">
+                <div className="services-archive-top">
+                  <span className="services-archive-num">0{i + 1}</span>
+                  <ServiceIcon id={s.icon} size={24} />
+                </div>
                 <h2>{s.name}</h2>
-                <h3>{s.detail}</h3>
-                <p>{s.summary}</p>
-                {s.href !== "/services" ? (
-                  <Link className="text-link dark" to={s.href}>
-                    Explore {s.name} →
-                  </Link>
-                ) : null}
-              </div>
-              <ul>
-                {s.bullets.map((b) => (
-                  <li key={b}>✓ {b}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
+                <p className="services-archive-detail">{s.detail}</p>
+                <p className="services-archive-summary">{s.summary}</p>
+                <ul className="services-archive-bullets">
+                  {s.bullets.slice(0, 3).map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+                <span className="services-archive-cta">
+                  Explore {s.name}
+                  <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="engagement">
+      <section className="section engagement">
         <div className="wrap">
           <span className="section-no">ENGAGEMENT MODELS</span>
           <h2>

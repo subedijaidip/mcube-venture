@@ -173,11 +173,12 @@ function SiteHeader() {
 }
 
 const footerServices = [
-  { name: "Venture Building", to: "/services" },
-  { name: "Launch & GTM", to: "/services" },
+  { name: "Venture Building", to: "/venture-building" },
+  { name: "Launch & GTM", to: "/launch-gtm" },
   { name: "Venture Deals", to: "/venture-deals" },
-  { name: "Market Entry", to: "/services" },
+  { name: "Market Entry", to: "/market-entry" },
   { name: "Investment Strategy", to: "/investment-strategy" },
+  { name: "Mentorship & Advisory", to: "/mentorship-advisory" },
 ] as const;
 
 function SiteFooter() {
@@ -243,7 +244,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..900;1,400..900&display=swap",
       },
       {
         rel: "stylesheet",

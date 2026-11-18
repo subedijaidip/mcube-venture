@@ -1,6 +1,12 @@
 import type { ServiceIconId } from "@/components/service-icon";
 
-export type ServiceHref = "/services" | "/venture-deals" | "/investment-strategy";
+export type ServiceHref =
+  | "/venture-building"
+  | "/launch-gtm"
+  | "/venture-deals"
+  | "/market-entry"
+  | "/investment-strategy"
+  | "/mentorship-advisory";
 
 export type Service = {
   icon: ServiceIconId;
@@ -17,16 +23,28 @@ export const services: Service[] = [
     name: "Venture Building",
     summary: "Turn a promising idea into a validated product and practical business model.",
     detail: "Turn the idea into something people can use.",
-    bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
-    href: "/services",
+    bullets: [
+      "Idea validation and market research",
+      "MVP development and product strategy",
+      "Business model and unit economics",
+      "Go-to-market and launch strategy",
+      "Investor readiness and fundraising prep",
+    ],
+    href: "/venture-building",
   },
   {
     icon: "go-to-market",
     name: "Launch & Go-to-Market",
     summary: "Connect your audience, offer, message and channels for early traction.",
     detail: "Enter the market with a plan.",
-    bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
-    href: "/services",
+    bullets: [
+      "Opportunity assessment",
+      "Customer and market research",
+      "Strategy and roadmap",
+      "Execution support",
+      "Measurement and learning",
+    ],
+    href: "/launch-gtm",
   },
   {
     icon: "venture-deals",
@@ -47,8 +65,14 @@ export const services: Service[] = [
     name: "Market Entry",
     summary: "Enter Nepal or selected markets with context, research and partnerships.",
     detail: "Understand the market before entering it.",
-    bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
-    href: "/services",
+    bullets: [
+      "Opportunity assessment",
+      "Customer and market research",
+      "Strategy and roadmap",
+      "Execution support",
+      "Measurement and learning",
+    ],
+    href: "/market-entry",
   },
   {
     icon: "investment-strategy",
@@ -69,8 +93,14 @@ export const services: Service[] = [
     name: "Mentorship & Advisory",
     summary: "Get direct perspective on product, team, growth and capital.",
     detail: "Perspective beyond templates.",
-    bullets: ["Opportunity assessment", "Customer and market research", "Strategy and roadmap", "Execution support", "Measurement and learning"],
-    href: "/services",
+    bullets: [
+      "Direct 1:1 advisory sessions",
+      "Product and go-to-market review",
+      "Team and hiring perspective",
+      "Fundraising and capital strategy",
+      "Ongoing access between sessions",
+    ],
+    href: "/mentorship-advisory",
   },
 ];
 
