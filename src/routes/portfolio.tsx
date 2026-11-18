@@ -38,6 +38,7 @@ function PortfolioPage() {
           <h1>
             Problems worth solving.
             <br />
+            {" "}
             <em>Ventures worth building.</em>
           </h1>
           <p>

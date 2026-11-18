@@ -43,7 +43,7 @@ function Index() {
             <h1>
               Ideas deserve
               <br />
-              more than <em>advice.</em>
+              {" "}more than <em>advice.</em>
             </h1>
             <p>
               We work beside founders to validate the opportunity, build the product, take it to
@@ -96,7 +96,8 @@ function Index() {
             <span className="section-no">01 / THE GAP</span>
             <h2>
               A strong idea needs
-              <br />a team around it.
+              <br />
+              {" "}a team around it.
             </h2>
           </div>
           <div className="intro-copy">
@@ -120,22 +121,30 @@ function Index() {
               <h2>
                 One partner.
                 <br />
+                {" "}
                 <em>Every critical stage.</em>
               </h2>
             </div>
             <p>Strategy, product, market and capital are connected. Our work is too.</p>
           </div>
-          <div className="service-grid">
+          <div className="services-archive-grid">
             {services.map((s, i) => (
-              <Link to={s.href} key={s.name} className="service-card">
-                <div className="service-top">
-                  <span>0{i + 1}</span>
-                  <ServiceIcon id={s.icon} size={22} />
+              <Link to={s.href} key={s.name} className="services-archive-card">
+                <div className="services-archive-top">
+                  <span className="services-archive-num">0{i + 1}</span>
+                  <ServiceIcon id={s.icon} size={24} />
                 </div>
-                <h3>{s.name}</h3>
-                <p>{s.summary}</p>
-                <span className="card-arrow" aria-hidden="true">
-                  →
+                <h2>{s.name}</h2>
+                <p className="services-archive-detail">{s.detail}</p>
+                <p className="services-archive-summary">{s.summary}</p>
+                <ul className="services-archive-bullets">
+                  {s.bullets.slice(0, 3).map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+                <span className="services-archive-cta">
+                  Explore {s.name}
+                  <span aria-hidden="true">→</span>
                 </span>
               </Link>
             ))}
@@ -150,6 +159,7 @@ function Index() {
             <h2>
               Your venture journey
               <br />
+              {" "}
               <em>begins with us.</em>
             </h2>
           </div>
@@ -183,7 +193,7 @@ function Index() {
                 <strong>
                   Care that stays
                   <br />
-                  close to you.
+                  {" "}close to you.
                 </strong>
                 <div className="week-card">
                   <span>YOUR JOURNEY</span>
@@ -199,6 +209,7 @@ function Index() {
               <span>
                 Maternal care
                 <br />
+                {" "}
                 <b>made clearer</b>
               </span>
             </div>
@@ -233,6 +244,7 @@ function Index() {
           <h2>
             For people ready to
             <br />
+            {" "}
             <em>move the idea forward.</em>
           </h2>
           <div className="audience-grid">
@@ -256,7 +268,7 @@ function Index() {
           <h2>
             What could your
             <br />
-            idea <em>become?</em>
+            {" "}idea <em>become?</em>
           </h2>
           <p>
             Tell us what you are building, what you have learned and where you need support.

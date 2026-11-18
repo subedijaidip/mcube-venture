@@ -132,8 +132,8 @@ h3,
 h4 {
   font-family: var(--font-heading);
   font-weight: 750;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
   margin: 0;
   color: inherit;
 }
@@ -391,10 +391,11 @@ p:last-child {
 .hero h1,
 .page-hero h1 {
   font-size: clamp(2.85rem, 6.2vw, 5.25rem);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   margin: 24px 0;
   max-width: min(18ch, 100%);
   font-weight: 800;
+  line-height: 1.12;
   text-wrap: balance;
 }
 
@@ -630,11 +631,11 @@ p:last-child {
 .section h2,
 .engagement h2,
 .faq-head h2 {
-  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
-  letter-spacing: -0.045em;
+  font-size: clamp(2.35rem, 5vw, 4rem);
+  letter-spacing: -0.04em;
   max-width: min(22ch, 100%);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.14;
   text-wrap: balance;
 }
 
@@ -655,6 +656,10 @@ p:last-child {
 
 .services-section {
   background: white;
+}
+
+.services-section .services-archive-grid {
+  margin-top: 0;
 }
 
 .services-section h2 em,
@@ -855,7 +860,7 @@ p:last-child {
 
 .journey-head {
   text-align: center;
-  max-width: 640px;
+  max-width: 720px;
   margin: 0 auto;
 }
 
@@ -865,6 +870,8 @@ p:last-child {
 
 .journey-head h2 {
   margin-inline: auto;
+  line-height: 1.16;
+  max-width: min(18ch, 100%);
 }
 
 .journey-head h2 em {
@@ -1470,6 +1477,17 @@ footer {
   gap: 12px 16px;
   color: #69768a;
   font-size: 12px;
+}
+
+.copyright a {
+  color: #a8b4c8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s;
+}
+
+.copyright a:hover {
+  color: var(--lime);
 }
 
 .footer-legal {
@@ -2185,18 +2203,6 @@ footer {
     max-width: 100%;
   }
 
-  /* Let headings reflow naturally on small screens instead of orphaning words */
-  .hero h1 br,
-  .page-hero h1 br,
-  .section h2 br,
-  .engagement h2 br,
-  .faq-head h2 br,
-  .cta-inner h2 br,
-  .fs-hero h1 br,
-  .sprint-cta h2 br {
-    display: none;
-  }
-
   .service-grid,
   .audience-grid,
   .engagement-grid {
@@ -2258,14 +2264,48 @@ footer {
 
   .services-archive-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .services-archive-card {
-    padding: 26px 22px;
+    padding: 24px 20px;
+  }
+
+  .services-archive-top {
+    margin-bottom: 24px;
+  }
+
+  .services-archive-card h2 {
+    font-size: 1.55rem;
+  }
+
+  .services-archive-detail {
+    font-size: 1.05rem;
+  }
+
+  .services-archive-summary {
+    font-size: 1rem;
+    margin-bottom: 18px;
+  }
+
+  .services-archive-bullets {
+    margin-bottom: 22px;
+    gap: 8px;
   }
 
   .services-archive-cta {
     width: 100%;
+    min-height: 52px;
+    font-size: 16px;
+  }
+
+  .journey-section {
+    padding-top: clamp(72px, 10vw, 96px);
+  }
+
+  .journey-head h2 {
+    max-width: 100%;
+    line-height: 1.18;
   }
 
   .engagement-grid > div {

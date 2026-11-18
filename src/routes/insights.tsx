@@ -41,6 +41,7 @@ function InsightsPage() {
           <h1>
             Useful thinking for
             <br />
+            {" "}
             <em>people building.</em>
           </h1>
           <p>Practical perspectives on product, go-to-market, fundraising and building from Nepal.</p>

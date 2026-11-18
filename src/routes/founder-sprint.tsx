@@ -521,7 +521,7 @@ function BookingModal({ open, onClose, agreed, setAgreed, onOpenTerms, termsOpen
               Full payment upfront secures your slot. Full refund within 24 hours of the first
               session. <Link to="/payments-and-refunds">Payment &amp; refund policy</Link>
               <br />
-              We'll respond within 4 hours during business days.
+              {" "}We'll respond within 4 hours during business days.
             </p>
           </form>
         )}

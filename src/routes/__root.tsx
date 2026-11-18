@@ -221,7 +221,12 @@ function SiteFooter() {
           <Link to="/privacy">Privacy Policy</Link>
           <Link to="/payments-and-refunds">Payment &amp; Refunds</Link>
         </nav>
-        <span>Venture Studio &amp; Investment Firm · Kathmandu, Nepal</span>
+        <span>
+          Made by{" "}
+          <a href="https://jaidip.com.np" target="_blank" rel="noopener noreferrer">
+            JD
+          </a>
+        </span>
       </div>
     </footer>
   );

@@ -44,6 +44,7 @@ export function ServiceLanding({ page }: { page: ServicePageContent }) {
             <h1>
               {page.hero.line1}
               <br />
+              {" "}
               {page.hero.line2Before} <em>{page.hero.em}</em>
             </h1>
             <p>{page.hero.lede}</p>

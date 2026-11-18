@@ -30,6 +30,7 @@ function ServicesPage() {
           <h1>
             Built around the
             <br />
+            {" "}
             <em>journey of a venture.</em>
           </h1>
           <p>
@@ -50,6 +51,7 @@ function ServicesPage() {
               <h2>
                 Choose the work
                 <br />
+                {" "}
                 <em>you need now.</em>
               </h2>
             </div>
@@ -87,6 +89,7 @@ function ServicesPage() {
           <h2>
             Different ventures need
             <br />
+            {" "}
             <em>different partnerships.</em>
           </h2>
           <div className="engagement-grid">

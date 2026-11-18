@@ -26,6 +26,7 @@ function AboutPage() {
           <h1>
             We build ventures,
             <br />
+            {" "}
             <em>not just decks.</em>
           </h1>
           <p>
@@ -42,6 +43,7 @@ function AboutPage() {
             <h2>
               A studio for the
               <br />
+              {" "}
               <em>long game.</em>
             </h2>
           </div>
@@ -70,6 +72,7 @@ function AboutPage() {
               <h2>
                 The path from idea
                 <br />
+                {" "}
                 <em>to venture.</em>
               </h2>
             </div>
@@ -95,6 +98,7 @@ function AboutPage() {
             <h2>
               Built from Nepal,
               <br />
+              {" "}
               <em>for markets that matter.</em>
             </h2>
           </div>
@@ -118,6 +122,7 @@ function AboutPage() {
           <h2>
             Principles we
             <br />
+            {" "}
             <em>hold the line on.</em>
           </h2>
           <div className="audience-grid">
@@ -141,7 +146,7 @@ function AboutPage() {
           <h2>
             Build with a team
             <br />
-            that <em>stays.</em>
+            {" "}that <em>stays.</em>
           </h2>
           <p>
             If you are ready to move an idea forward, we would like to hear where you are
